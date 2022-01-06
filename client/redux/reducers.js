@@ -1,5 +1,17 @@
+import { ACTIONS } from '../constants/actions';
+
 const initialState = {
-  data: null
+  theme: 'dark'
 };
 
-export default (action, state = initialState) => state;
+export default (state = initialState, action) => {
+  switch (action.type) {
+    case ACTIONS.SET_THEME:
+      return {
+        ...state,
+        theme: action.payload.theme
+      };
+    default:
+      return state;
+  }
+};
