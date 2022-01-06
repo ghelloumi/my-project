@@ -23,7 +23,7 @@
         "prettier/prettier": [
             "error"
         ],
-        "no-console": "error",
+        "no-console": "warn",
         "react/jsx-uses-react": "off",
         "react/react-in-jsx-scope": "off",
         "react/function-component-definition": [
@@ -37,7 +37,7 @@
         "react/sort-comp": 0,
         "global-require": 0,
         "import/no-extraneous-dependencies": [
-            "error",
+            "warn",
             {
                 "devDependencies": [
                     "**/*.spec.js"
