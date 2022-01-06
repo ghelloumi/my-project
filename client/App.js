@@ -5,7 +5,7 @@ import { setThemeAction } from './redux/actions';
 
 const App = () => {
   const dispatch = useDispatch();
-  const { theme } = useSelector((data) => data && data.state);
+  const { theme } = useSelector((data) => data && data.mainReducer);
 
   const handleChangeTheme = () => {
     dispatch(setThemeAction(theme === 'light' ? 'dark' : 'light'));

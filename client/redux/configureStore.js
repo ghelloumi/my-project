@@ -3,7 +3,9 @@ import { persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import thunk from 'redux-thunk';
 import { composeWithDevTools } from 'redux-devtools-extension';
-import state from './reducers';
+
+// Reducers
+import mainReducer from './mainReducer';
 
 const enhancer =
   process.env.APP_ENV === 'local'
@@ -11,7 +13,7 @@ const enhancer =
     : applyMiddleware(thunk);
 
 const reducers = combineReducers({
-  state
+  mainReducer
 });
 
 const persistConfig = {
@@ -20,9 +22,9 @@ const persistConfig = {
 };
 
 export default function configureStore(preloadedStore) {
-  // const persistedReducer = persistReducer(persistConfig, reducers);
-  // const store = createStore(persistedReducer, preloadedStore, enhancer);
-  // return persistStore(store);
+  const persistedReducer = persistReducer(persistConfig, reducers);
+  const store = createStore(persistedReducer, preloadedStore, enhancer);
+  persistStore(store);
 
-  return createStore(reducers, preloadedStore, enhancer);
+  return store;
 }

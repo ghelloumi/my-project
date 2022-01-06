@@ -4,7 +4,11 @@ import App from './App';
 
 import configureStore from './redux/configureStore';
 
-const store = configureStore();
+const store = configureStore({
+  mainReducer: {
+    theme: 'dark'
+  }
+});
 
 render(
   <Provider store={store}>
