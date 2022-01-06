@@ -1,20 +1,26 @@
 import { hot } from 'react-hot-loader/root';
 import { useDispatch } from 'react-redux';
+import styled, { ThemeProvider } from 'styled-components';
 import { setThemeAction } from './redux/actions';
 import { getThemeSelector } from './redux/mainSelectors';
-import { getColor } from './config/palette/palette';
+import theme, { getColor } from './config/theme/theme';
+import ColorComponent from './config/theme/Palette/ColorComponent';
 
 import './App.scss';
-import ColorComponent from './config/palette/ColorComponent';
+
+const H1 = styled.h1`
+  // eslint-disable-next-line no-shadow
+  background: ${({ theme }) => theme.palette.primary.default};
+`;
 
 const App = () => {
   const dispatch = useDispatch();
-  const theme = getThemeSelector();
+  const myTheme = getThemeSelector();
 
   const handleChangeTheme = () => {
     dispatch(
       setThemeAction(
-        theme === process.env.APP_THEME_LIGHT
+        myTheme === process.env.APP_THEME_LIGHT
           ? process.env.APP_THEME_DARK
           : process.env.APP_THEME_LIGHT
       )
@@ -22,13 +28,13 @@ const App = () => {
   };
 
   return (
-    <div>
-      <button onClick={handleChangeTheme}>Change Theme</button>
-      <h1 style={{ background: getColor('background', 'type3') }}>
-        Hello world, my theme is {theme}
-      </h1>
-      <ColorComponent color={getColor()} name="ll" />
-    </div>
+    <ThemeProvider theme={theme(myTheme)}>
+      <div>
+        <button onClick={handleChangeTheme}>Change Theme</button>
+        <H1>Hello world, my theme is {myTheme}</H1>
+        <ColorComponent color={getColor()} name="ll" />
+      </div>
+    </ThemeProvider>
   );
 };
 

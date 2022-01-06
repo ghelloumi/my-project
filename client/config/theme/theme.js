@@ -45,12 +45,12 @@ export const palette = {
       type5: '#FFFFFF'
     },
     primary: {
-      default: '#00B2FF',
-      type1: '#006AFF'
-    },
-    secondary: {
       default: '#555555',
       type1: '#8a8a8a'
+    },
+    secondary: {
+      default: '#00B2FF',
+      type1: '#006AFF'
     },
     tertiary: {
       default: '#00A699',
@@ -74,4 +74,4 @@ export const palette = {
 export const getColor = (variant = 'background', type = 'default') =>
   palette[getThemeSelector()][variant][type];
 
-export const getTheme = () => palette[getThemeSelector()];
+export default (theme) => ({ palette: palette[theme] });

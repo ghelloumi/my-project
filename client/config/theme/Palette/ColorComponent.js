@@ -12,7 +12,7 @@ const Color = styled.div`
   height: 100px;
   width: 100px;
   background: ${({ color }) => color};
-  border: 1px solid ${({ theme }) => theme.background.type4};
+  border: 1px solid ${({ theme }) => theme.palette.primary.default};
 `;
 
 const ColorName = styled.p``;
