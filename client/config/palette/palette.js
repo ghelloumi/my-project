@@ -1,0 +1,77 @@
+import { getThemeSelector } from '../../redux/mainSelectors';
+
+export const palette = {
+  light: {
+    background: {
+      default: '#FFFFFF',
+      type1: '#FFFFFF',
+      type2: '#F2F3F7',
+      type3: '#858796',
+      type4: '#464546',
+      type5: '#27292d'
+    },
+    primary: {
+      default: '#00B2FF',
+      type1: '#006AFF'
+    },
+    secondary: {
+      default: '#555555',
+      type1: '#8a8a8a'
+    },
+    tertiary: {
+      default: '#00A699',
+      type1: '#00dcca'
+    },
+    info: {
+      default: '#2EB67D',
+      type1: '#62f8b2'
+    },
+    warning: {
+      default: '#ECB22E',
+      type1: '#f1c152'
+    },
+    danger: {
+      default: '#E01E5A',
+      type1: '#e03e70'
+    }
+  },
+  dark: {
+    background: {
+      default: '#161819',
+      type1: '#1A1D1E',
+      type2: '#27292d',
+      type3: '#323337',
+      type4: '#818384',
+      type5: '#FFFFFF'
+    },
+    primary: {
+      default: '#00B2FF',
+      type1: '#006AFF'
+    },
+    secondary: {
+      default: '#555555',
+      type1: '#8a8a8a'
+    },
+    tertiary: {
+      default: '#00A699',
+      type1: '#00dcca'
+    },
+    info: {
+      default: '#2EB67D',
+      type1: '#62f8b2'
+    },
+    warning: {
+      default: '#ECB22E',
+      type1: '#f1c152'
+    },
+    danger: {
+      default: '#E01E5A',
+      type1: '#e03e70'
+    }
+  }
+};
+
+export const getColor = (variant = 'background', type = 'default') =>
+  palette[getThemeSelector()][variant][type];
+
+export const getTheme = () => palette[getThemeSelector()];
