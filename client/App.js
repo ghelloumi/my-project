@@ -1,9 +1,10 @@
 import { hot } from 'react-hot-loader/root';
-import './App.scss';
 import { useDispatch } from 'react-redux';
 import { setThemeAction } from './redux/actions';
 import { getThemeSelector } from './redux/mainSelectors';
 import { getColor } from './config/palette/colors';
+
+import './App.scss';
 
 const App = () => {
   const dispatch = useDispatch();
