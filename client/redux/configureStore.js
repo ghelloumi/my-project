@@ -25,6 +25,5 @@ export default function configureStore(preloadedStore) {
   const persistedReducer = persistReducer(persistConfig, reducers);
   const store = createStore(persistedReducer, preloadedStore, enhancer);
   persistStore(store);
-
   return store;
 }

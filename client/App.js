@@ -2,13 +2,23 @@ import { hot } from 'react-hot-loader/root';
 import './App.scss';
 import { useDispatch, useSelector } from 'react-redux';
 import { setThemeAction } from './redux/actions';
+import { getThemeSelector } from './redux/mainSelectors';
+import { getColor } from './config/palette/colors';
 
 const App = () => {
   const dispatch = useDispatch();
-  const { theme } = useSelector((data) => data && data.mainReducer);
+  const theme = getThemeSelector();
+
+  console.log(getColor('primary'));
 
   const handleChangeTheme = () => {
-    dispatch(setThemeAction(theme === 'light' ? 'dark' : 'light'));
+    dispatch(
+      setThemeAction(
+        theme === process.env.APP_THEME_LIGHT
+          ? process.env.APP_THEME_DARK
+          : process.env.APP_THEME_LIGHT
+      )
+    );
   };
 
   return (

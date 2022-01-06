@@ -1,6 +1,8 @@
 import { ACTIONS } from '../constants/actions';
 
-const initialState = {};
+const initialState = {
+  theme: 'dark'
+};
 
 export default (state = initialState, action = {}) => {
   switch (action.type) {
