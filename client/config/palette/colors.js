@@ -1,10 +1,9 @@
-import { useSelector } from 'react-redux';
 import { getThemeSelector } from '../../redux/mainSelectors';
 
 const palette = {
   dark: {
     primary: {
-      default: 'darkPrimary',
+      default: 'black',
       type1: ''
     },
     secondary: {
@@ -30,7 +29,7 @@ const palette = {
   },
   light: {
     primary: {
-      default: 'lightPrimary',
+      default: 'white',
       type1: ''
     },
     secondary: {

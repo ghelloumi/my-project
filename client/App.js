@@ -9,8 +9,6 @@ const App = () => {
   const dispatch = useDispatch();
   const theme = getThemeSelector();
 
-  console.log(getColor('primary'));
-
   const handleChangeTheme = () => {
     dispatch(
       setThemeAction(
@@ -24,7 +22,7 @@ const App = () => {
   return (
     <div>
       <button onClick={handleChangeTheme}>Change Theme</button>
-      <h1>Hello world, my theme is {theme}</h1>
+      <h1 style={{ background: getColor('primary') }}>Hello world, my theme is {theme}</h1>
     </div>
   );
 };
