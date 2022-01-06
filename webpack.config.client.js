@@ -1,39 +1,43 @@
-const path = require('path')
-const webpack = require('webpack')
-const CURRENT_WORKING_DIR = process.cwd()
+const path = require('path');
+const webpack = require('webpack');
 
-const config={
+const CURRENT_WORKING_DIR = process.cwd();
+require('dotenv').config();
+
+const env = Object.keys(process.env)
+  .filter((key) => key.startsWith('APP_'))
+  .reduce((a, v) => ({ ...a, [v]: JSON.stringify(process.env[v]) }), {});
+
+const config = {
   name: 'browser',
   mode: 'development',
   devtool: 'eval-source-map',
   entry: [
     'webpack-hot-middleware/client?reload=true',
-    path.join(CURRENT_WORKING_DIR,'client/index.js')
+    path.join(CURRENT_WORKING_DIR, 'client/index.js')
   ],
-  output:{
+  output: {
     path: path.join(CURRENT_WORKING_DIR, '/dist'),
     filename: 'bundle.js',
     publicPath: '/dist/'
   },
-  module:{
+  module: {
     rules: [
       {
         test: /\.(js|jsx)?$/,
         exclude: /node_modules/,
         use: ['babel-loader']
       }
-    ],
+    ]
   },
   plugins: [
     new webpack.HotModuleReplacementPlugin(),
-    new webpack.NoEmitOnErrorsPlugin()
+    new webpack.DefinePlugin({ process: { env } })
   ],
-  resolve:{
-    alias:{
+  resolve: {
+    alias: {
       'react-dom': '@hot-loader/react-dom'
     }
   }
-}
-module.exports = config
-
-
+};
+module.exports = config;

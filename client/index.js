@@ -1,4 +1,14 @@
 import { render } from 'react-dom';
+import { Provider } from 'react-redux';
 import App from './App';
 
-render(<App />, document.getElementById('root'));
+import configureStore from './redux/configureStore';
+
+const store = configureStore();
+
+render(
+  <Provider store={store}>
+    <App />
+  </Provider>,
+  document.getElementById('root')
+);

@@ -18,5 +18,5 @@ app.get('/server/health', (req, res) => {
   res.status(200).end('Hello server');
 });
 
-const port = process.env.PORT || 3000;
+const port = process.env.APP_PORT || 3000;
 app.listen(port);
