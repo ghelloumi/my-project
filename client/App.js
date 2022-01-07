@@ -5,8 +5,9 @@ import { setThemeAction } from './redux/actions';
 import { getThemeSelector } from './redux/mainSelectors';
 import theme from './config/theme/theme';
 
-import './App.scss';
 import ColorComponent from './UI/atoms/ColorComponent';
+
+import './App.scss';
 
 const App = () => {
   const dispatch = useDispatch();
