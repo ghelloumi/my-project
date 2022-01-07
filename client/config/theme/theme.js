@@ -103,11 +103,11 @@ const palette = {
 };
 const typography = {};
 const sizes = {
-  xs: '4',
-  s: '8',
-  m: '16',
-  l: '32',
-  xl: '64'
+  xs: 4,
+  s: 8,
+  m: 16,
+  l: 32,
+  xl: 64
 };
 
 export const getColor = (variant = 'background', type = 'default') =>
