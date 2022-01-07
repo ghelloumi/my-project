@@ -5,7 +5,7 @@ import thunk from 'redux-thunk';
 import { composeWithDevTools } from 'redux-devtools-extension';
 
 // Reducers
-import mainReducer from './mainReducer';
+import mainReducer from './main/mainReducer';
 
 const enhancer =
   process.env.APP_ENV === 'local'

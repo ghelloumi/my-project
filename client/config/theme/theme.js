@@ -1,4 +1,4 @@
-import { getThemeSelector } from '../../redux/mainSelectors';
+import { getThemeSelector } from '../../redux/main/mainSelectors';
 
 export const paletteModel = [
   {

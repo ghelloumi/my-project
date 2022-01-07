@@ -1,13 +1,14 @@
 import { hot } from 'react-hot-loader/root';
 import { useDispatch } from 'react-redux';
 import { ThemeProvider } from 'styled-components';
-import { setThemeAction } from './redux/actions';
-import { getThemeSelector } from './redux/mainSelectors';
+
 import theme from './config/theme/theme';
 
 import ColorComponent from './UI/atoms/ColorComponent';
 
 import './App.scss';
+import { setThemeAction } from './redux/main/mainActions';
+import { getThemeSelector } from './redux/main/mainSelectors';
 
 const App = () => {
   const dispatch = useDispatch();
