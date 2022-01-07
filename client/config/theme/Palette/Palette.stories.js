@@ -17,6 +17,7 @@ const darkThemeColorList = Object.keys(palette.dark).map((key) => ({
     color: palette.dark[key][key1]
   }))
 }));
+
 const lightThemeColorList = Object.keys(palette.light).map((key) => ({
   name: key,
   types: Object.keys(palette.light[key]).map((key1) => ({

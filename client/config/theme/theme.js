@@ -74,4 +74,4 @@ export const palette = {
 export const getColor = (variant = 'background', type = 'default') =>
   palette[getThemeSelector()][variant][type];
 
-export default (theme) => ({ palette: palette[theme] });
+export default (theme) => ({ name: theme.toUpperCase(), palette: palette[theme] });
