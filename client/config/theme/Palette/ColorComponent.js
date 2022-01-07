@@ -9,8 +9,8 @@ const ColorComponentComponent = styled.div`
 `;
 
 const Color = styled.div`
-  height: 100px;
-  width: 100px;
+  height: ${({ theme }) => 2 * theme.sizes.xl}px;
+  width: ${({ theme }) => 2 * theme.sizes.xl}px;
   background: ${({ theme, variant, type }) => theme.palette[variant][type]};
   border: 1px solid ${({ theme, borderColor }) => borderColor || theme.palette.background.type4};
 `;
