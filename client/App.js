@@ -3,15 +3,10 @@ import { useDispatch } from 'react-redux';
 import styled, { ThemeProvider } from 'styled-components';
 import { setThemeAction } from './redux/actions';
 import { getThemeSelector } from './redux/mainSelectors';
-import theme, { getColor } from './config/theme/theme';
-import ColorComponent from './config/theme/Palette/ColorComponent';
+import theme from './config/theme/theme';
 
 import './App.scss';
-
-const H1 = styled.h1`
-  // eslint-disable-next-line no-shadow
-  background: ${({ theme }) => theme.palette.primary.default};
-`;
+import ColorComponent from './UI/atoms/ColorComponent';
 
 const App = () => {
   const dispatch = useDispatch();
@@ -31,7 +26,7 @@ const App = () => {
     <ThemeProvider theme={theme(myTheme)}>
       <div>
         <button onClick={handleChangeTheme}>Change Theme</button>
-        <H1>Hello world, my theme is {myTheme}</H1>
+        <h1>Hello world, my theme is {myTheme}</h1>
         <ColorComponent name="ll" variant="primary" type="default" />
       </div>
     </ThemeProvider>

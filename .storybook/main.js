@@ -1,7 +1,7 @@
 module.exports = {
   "stories": [
     "../client/**/*.stories.mdx",
-    "../client/**/*.stories.@(js|jsx|ts|tsx)"
+    "../client/**/*.stories.js"
   ],
   "addons": [
     "@storybook/addon-links",

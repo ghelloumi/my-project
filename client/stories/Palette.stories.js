@@ -1,9 +1,22 @@
 // Palette.stories.js
+import styled from 'styled-components';
+import { paletteModel } from '../config/theme/theme';
+import ColorComponent from '../UI/atoms/ColorComponent';
 
-import ColorComponent from './ColorComponent';
+const PaletteVariantTitle = styled.p`
+  font-weight: bold;
+  &::first-letter {
+    text-transform: capitalize;
+  }
+`;
 
-import './Palette.stories.css';
-import { paletteModel } from '../theme';
+const PaletteColorsContainer = styled.div`
+  display: flex;
+`;
+
+const PaletteColor = styled.div`
+  margin: ${({ theme }) => theme.sizes.s + theme.sizes.xs}px;
+`;
 
 export default {
   title: 'Palette',
@@ -30,15 +43,15 @@ export const Color = (args) => <ColorComponent {...args} />;
 export const DefaultTheme = () => (
   <div>
     {paletteModel.map((variant) => (
-      <div className="Palette" key={variant.name}>
-        <p className="Palette__variantTitle">{variant.name}</p>
-        <div className="Palette__colorsContainer">
+      <div key={variant.name}>
+        <PaletteVariantTitle>{variant.name}</PaletteVariantTitle>
+        <PaletteColorsContainer>
           {variant.types.map((type) => (
-            <div className="Palette__color" key={type}>
+            <PaletteColor key={type}>
               <ColorComponent name={type} variant={variant.name} type={type} />
-            </div>
+            </PaletteColor>
           ))}
-        </div>
+        </PaletteColorsContainer>
       </div>
     ))}
   </div>
