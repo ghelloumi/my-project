@@ -1,6 +1,37 @@
 import { getThemeSelector } from '../../redux/mainSelectors';
 
-export const palette = {
+export const paletteModel = [
+  {
+    name: 'background',
+    types: ['default', 'type1', 'type2', 'type3', 'type4', 'type5']
+  },
+  {
+    name: 'primary',
+    types: ['default', 'type1']
+  },
+  {
+    name: 'secondary',
+    types: ['default', 'type1']
+  },
+  {
+    name: 'tertiary',
+    types: ['default', 'type1']
+  },
+  {
+    name: 'info',
+    types: ['default', 'type1']
+  },
+  {
+    name: 'warning',
+    types: ['default', 'type1']
+  },
+  {
+    name: 'danger',
+    types: ['default', 'type1']
+  }
+];
+
+const palette = {
   light: {
     background: {
       default: '#FFFFFF',

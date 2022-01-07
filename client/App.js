@@ -32,7 +32,7 @@ const App = () => {
       <div>
         <button onClick={handleChangeTheme}>Change Theme</button>
         <H1>Hello world, my theme is {myTheme}</H1>
-        <ColorComponent color={getColor()} name="ll" />
+        <ColorComponent name="ll" variant="primary" type="default" />
       </div>
     </ThemeProvider>
   );
