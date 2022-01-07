@@ -1,5 +1,7 @@
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import _get from 'lodash/get';
+import { defaultColor } from '../../config/theme/theme';
 
 const ColorComponentComponent = styled.div`
   display: flex;
@@ -11,8 +13,11 @@ const ColorComponentComponent = styled.div`
 const Color = styled.div`
   height: ${({ theme }) => 2 * theme.sizes.xl}px;
   width: ${({ theme }) => 2 * theme.sizes.xl}px;
-  background: ${({ theme, variant, type }) => theme.palette[variant][type]};
-  border: 1px solid ${({ theme, borderColor }) => borderColor || theme.palette.background.type4};
+  background: ${({ theme, variant, type }) =>
+    _get(theme, `palette.${variant}.${type}`, defaultColor)};
+  border: 1px solid
+    ${({ theme, borderColor }) =>
+      borderColor || _get(theme, 'palette.background.type4', defaultColor)};
 `;
 
 const ColorName = styled.p``;

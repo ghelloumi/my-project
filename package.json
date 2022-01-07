@@ -52,6 +52,7 @@
     "eslint-plugin-react": "^7.28.0",
     "eslint-plugin-react-hooks": "^4.3.0",
     "husky": "^7.0.4",
+    "lodash": "^4.17.21",
     "nodemon": "^2.0.15",
     "prettier": "^2.5.1",
     "react-redux": "^7.2.6",
