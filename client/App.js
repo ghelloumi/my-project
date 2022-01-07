@@ -1,6 +1,6 @@
 import { hot } from 'react-hot-loader/root';
 import { useDispatch } from 'react-redux';
-import styled, { ThemeProvider } from 'styled-components';
+import { ThemeProvider } from 'styled-components';
 import { setThemeAction } from './redux/actions';
 import { getThemeSelector } from './redux/mainSelectors';
 import theme from './config/theme/theme';
