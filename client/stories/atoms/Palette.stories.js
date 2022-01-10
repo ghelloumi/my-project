@@ -25,22 +25,19 @@ export default {
 	title: 'Palette'
 };
 
-export const Theme = () => {
-	console.log('current theme is');
-	return (
-		<PaletteContainer>
-			{paletteModel.map((variant) => (
-				<div key={variant.name}>
-					<PaletteVariantTitle>{variant.name}</PaletteVariantTitle>
-					<PaletteColorsContainer>
-						{variant.types.map((type) => (
-							<PaletteColor key={type}>
-								<ColorComponent name={type} variant={variant.name} type={type} />
-							</PaletteColor>
-						))}
-					</PaletteColorsContainer>
-				</div>
-			))}
-		</PaletteContainer>
-	);
-};
+export const Theme = () => (
+	<PaletteContainer>
+		{paletteModel.map((variant) => (
+			<div key={variant.name}>
+				<PaletteVariantTitle>{variant.name}</PaletteVariantTitle>
+				<PaletteColorsContainer>
+					{variant.types.map((type) => (
+						<PaletteColor key={type}>
+							<ColorComponent name={type} variant={variant.name} type={type} />
+						</PaletteColor>
+					))}
+				</PaletteColorsContainer>
+			</div>
+		))}
+	</PaletteContainer>
+);
