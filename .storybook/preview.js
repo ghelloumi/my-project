@@ -1,6 +1,5 @@
-import { addDecorator } from '@storybook/react';
-import { withThemesProvider } from 'storybook-addon-styled-component-theme';
-import { ThemeProvider } from 'styled-components';
+import { addDecorator, addParameters } from "@storybook/react";
+import { WithThemeProvider } from 'storybook-addon-styled-components-themes';
 import theme from '../client/config/theme/theme';
 
 export const parameters = {
@@ -13,5 +12,19 @@ export const parameters = {
   }
 };
 
-const themes = [theme('light'), theme('dark')];
-addDecorator(withThemesProvider(themes, ThemeProvider));
+addParameters({
+	styledComponentsThemes: {
+		/**
+		 * Themes
+		 */
+		themes: [theme('light'), theme('dark')],
+		initialTheme: 1,
+		label: 'Theme chooser'
+	},
+});
+
+addDecorator(Story => (
+	<WithThemeProvider>
+		<Story/>
+	</WithThemeProvider>
+))

@@ -11,20 +11,17 @@ const ColorComponentComponent = styled.div`
 `;
 
 const Color = styled.div`
-  height: ${({ theme }) => 2 * theme.sizes.xl}px;
-  width: ${({ theme }) => 2 * theme.sizes.xl}px;
+  height: ${({ theme }) => theme.sizes.xl + theme.sizes.l}px;
+  width: ${({ theme }) => 3 * theme.sizes.xl + theme.sizes.l}px;
   background: ${({ theme, variant, type }) =>
     _get(theme, `palette.${variant}.${type}`, defaultColor)};
-  border: 1px solid
-    ${({ theme, borderColor }) =>
-      borderColor || _get(theme, 'palette.background.type4', defaultColor)};
 `;
 
 const ColorName = styled.p``;
 
-const ColorComponent = ({ name, variant, type, borderColor }) => (
+const ColorComponent = ({ name, variant, type }) => (
   <ColorComponentComponent>
-    <Color variant={variant} type={type} borderColor={borderColor} />
+    <Color variant={variant} type={type} />
     <ColorName>{name}</ColorName>
   </ColorComponentComponent>
 );
@@ -32,15 +29,13 @@ const ColorComponent = ({ name, variant, type, borderColor }) => (
 ColorComponent.propTypes = {
   name: PropTypes.string,
   variant: PropTypes.string,
-  type: PropTypes.string,
-  borderColor: PropTypes.string
+  type: PropTypes.string
 };
 
 ColorComponent.defaultProps = {
   name: 'color',
   variant: 'background',
-  type: 'default',
-  borderColor: ''
+  type: 'default'
 };
 
 export default ColorComponent;

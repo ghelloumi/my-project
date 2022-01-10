@@ -1,6 +1,9 @@
 // Typography.stories.js
+import styled from 'styled-components';
 import Text from '../../UI/atoms/Text';
 import { typographyModel } from '../../config/theme/theme';
+
+const TypographyName = styled.p``;
 
 export default {
 	title: 'Text',
@@ -30,7 +33,7 @@ export const TextComponent = (args) => <Text {...args} />;
 export const TextComponents = () =>
 	typographyModel.map((typography) => (
 		<div>
-			{typography}
+			<TypographyName>{typography}</TypographyName>
 			<Text weight={typography} />
 		</div>
 	));
