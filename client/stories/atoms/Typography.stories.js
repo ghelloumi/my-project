@@ -20,11 +20,13 @@ export default {
 	argTypes: {
 		weight: {
 			control: { type: 'select' },
-			options: typographyWeights
+			options: typographyWeights,
+			description: 'The text Weight'
 		},
 		color: {
 			control: { type: 'select' },
-			options: getColorsNames()
+			options: getColorsNames(),
+			description: 'The text Color'
 		}
 	}
 };
