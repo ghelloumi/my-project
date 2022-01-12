@@ -1,7 +1,7 @@
 // Typography.stories.js
 import styled from 'styled-components';
 import Text from '../../UI/atoms/Text';
-import { typography } from '../../config/theme/theme';
+import { getColorsNames, typography } from '../../config/theme/theme';
 
 const Weight = styled.span`
 	color: grey;
@@ -23,7 +23,8 @@ export default {
 			options: typographyWeights
 		},
 		color: {
-			control: 'color'
+			control: { type: 'select' },
+			options: getColorsNames()
 		}
 	}
 };

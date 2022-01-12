@@ -30,9 +30,7 @@ export const paletteModel = [
     types: ['default', 'type1']
   }
 ];
-
 export const defaultColor = 'black';
-
 export const palette = {
   light: {
     background: {
@@ -103,6 +101,16 @@ export const palette = {
     }
   }
 };
+export const getColorsNames = () => {
+  const colors = [];
+
+  paletteModel.forEach((variant) =>
+    variant.types.forEach((type) => colors.push(`${variant.name}.${type}`))
+  );
+
+  return colors;
+};
+
 export const typography = {
   thin: '100',
   light: '300',

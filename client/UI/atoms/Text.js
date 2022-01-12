@@ -1,11 +1,11 @@
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
 import _get from 'lodash/get';
-import { defaultColor, typography } from '../../config/theme/theme';
+import { defaultColor, getColorsNames, typography } from '../../config/theme/theme';
 
 const Paragraph = styled.p`
 	font-weight: ${({ theme, weight }) => theme.typography[weight]};
-	color: ${({ theme, color }) => _get(theme, `palette.${color}`, defaultColor)};
+	color: ${({ theme, color }) => _get(theme, `palette.${color}`, 'background.default')};
 `;
 
 const Text = ({ weight, color, children }) => (
@@ -16,7 +16,7 @@ const Text = ({ weight, color, children }) => (
 
 Text.propTypes = {
 	weight: PropTypes.oneOf(Object.keys(typography)),
-	color: PropTypes.string,
+	color: PropTypes.oneOf(getColorsNames()),
 	children: PropTypes.string.isRequired
 };
 
