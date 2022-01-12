@@ -1,26 +1,26 @@
 // Typography.stories.js
 import styled from 'styled-components';
 import Text from '../../UI/atoms/Text';
-import { typographyModel } from '../../config/theme/theme';
+import { typography } from '../../config/theme/theme';
 
-const TypographyName = styled.p``;
+const Weight = styled.span`
+	color: grey;
+`;
+
+const typographyWeights = Object.keys(typography);
 
 export default {
 	title: 'Text',
 	component: Text,
 	args: {
-		text: 'Hello world',
+		children: 'Hello world',
 		weight: 'regular',
 		color: 'default'
 	},
 	argTypes: {
-		text: { control: 'text' },
 		weight: {
 			control: { type: 'select' },
-			options: typographyModel
-		},
-		type: {
-			color: { type: 'text' }
+			options: typographyWeights
 		},
 		color: {
 			control: 'color'
@@ -28,12 +28,13 @@ export default {
 	}
 };
 
-export const TextComponent = (args) => <Text {...args} />;
+export const TextComponent = (args) => <Text {...args}>Test</Text>;
 
 export const TextComponents = () =>
-	typographyModel.map((typography) => (
+	Object.keys(typography).map((typographyName) => (
 		<div>
-			<TypographyName>{typography}</TypographyName>
-			<Text weight={typography} />
+			<Text weight={typographyName}>
+				<Weight>(Weight: {typography[typographyName]})</Weight> {typographyName} text
+			</Text>
 		</div>
 	));

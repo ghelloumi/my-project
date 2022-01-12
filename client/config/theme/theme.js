@@ -31,8 +31,6 @@ export const paletteModel = [
   }
 ];
 
-export const typographyModel = ['thin', 'light', 'regular', 'medium', 'bold'];
-
 export const defaultColor = 'black';
 
 export const palette = {
@@ -105,7 +103,7 @@ export const palette = {
     }
   }
 };
-const typography = {
+export const typography = {
   thin: '100',
   light: '300',
   regular: '400',
