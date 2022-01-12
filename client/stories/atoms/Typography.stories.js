@@ -10,7 +10,7 @@ const Weight = styled.span`
 const typographyWeights = Object.keys(typography);
 
 export default {
-	title: 'Text',
+	title: 'Base/Text',
 	component: Text,
 	args: {
 		children: 'Hello world',

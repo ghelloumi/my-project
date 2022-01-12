@@ -22,7 +22,7 @@ const PaletteColor = styled.div`
 `;
 
 export default {
-	title: 'Palette'
+	title: 'Base/Palette'
 };
 
 export const Theme = () => (
