@@ -1,7 +1,5 @@
 import { createGlobalStyle } from 'styled-components';
 
-import './Roboto.scss';
-
 const GlobalStyle = createGlobalStyle`
 	body {
 		font-family: 'Roboto', serif;
