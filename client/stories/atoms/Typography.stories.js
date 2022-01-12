@@ -31,7 +31,7 @@ export default {
 
 export const TextComponent = (args) => <Text {...args}>Test</Text>;
 
-export const TextComponents = () =>
+export const TextWeights = () =>
 	Object.keys(typography).map((typographyName) => (
 		<div>
 			<Text weight={typographyName}>

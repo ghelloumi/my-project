@@ -5,7 +5,7 @@ import { defaultColor, getColorsNames, typography } from '../../config/theme/the
 
 const Paragraph = styled.p`
 	font-weight: ${({ theme, weight }) => theme.typography[weight]};
-	color: ${({ theme, color }) => _get(theme, `palette.${color}`, 'background.default')};
+	color: ${({ theme, color }) => _get(theme, `palette.${color}`, defaultColor)};
 `;
 
 const Text = ({ weight, color, children }) => (

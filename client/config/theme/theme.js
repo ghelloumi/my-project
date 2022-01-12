@@ -30,7 +30,7 @@ export const paletteModel = [
     types: ['default', 'type1']
   }
 ];
-export const defaultColor = 'black';
+export const defaultColor = paletteModel[0].types[0];
 export const palette = {
   light: {
     background: {
