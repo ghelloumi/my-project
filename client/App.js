@@ -7,10 +7,12 @@ import ColorComponent from './UI/atoms/ColorComponent';
 import { setThemeAction } from './redux/main/mainActions';
 import { getThemeSelector } from './redux/main/mainSelectors';
 import Text from './UI/atoms/Text';
+import useTranslate from './hooks/useTranslate';
 
 const App = () => {
   const dispatch = useDispatch();
   const myTheme = getThemeSelector();
+  const { t } = useTranslate();
 
   const handleChangeTheme = () => {
     dispatch(
@@ -28,6 +30,7 @@ const App = () => {
       <div>
         <button onClick={handleChangeTheme}>Change Theme</button>
         <h1>Hello world, my theme is {myTheme}</h1>
+        <h1>my translation example is {t('Example.example')}</h1>
         <ColorComponent name="ll" variant="primary" type="default" />
         <Text weight="thin" color="primary.default">
           Hello world
