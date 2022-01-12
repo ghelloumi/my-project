@@ -27,6 +27,10 @@ const config = {
         test: /\.(js|jsx)?$/,
         exclude: /node_modules/,
         use: ['babel-loader']
+      },
+      {
+        test: /\.scss$/,
+        use: ['style-loader', 'css-loader']
       }
     ]
   },
