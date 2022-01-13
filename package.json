@@ -8,7 +8,11 @@
     "build": "webpack --config webpack.config.client.production.js && webpack --mode=production --config webpack.config.server.js",
     "start": "NODE_ENV=production node ./dist/server.generated.js",
     "storybook": "start-storybook -p 6006",
-    "build-storybook": "build-storybook"
+    "build-storybook": "build-storybook",
+    "lint": "eslint client",
+    "lintfix": "eslint client --fix",
+    "prettier": "prettier --write \"src/**/*.js\"",
+    "add-translation": "babel-node ./client/scripts/add.translation.js"
   },
   "repository": {
     "type": "git",
@@ -38,7 +42,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.16.5",
-    "@babel/preset-env": "^7.16.5",
+    "@babel/preset-env": "^7.16.8",
     "@babel/preset-react": "^7.16.5",
     "@storybook/addon-actions": "^6.4.12",
     "@storybook/addon-essentials": "^6.4.12",

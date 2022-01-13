@@ -13,7 +13,10 @@ import { useCallback } from 'react';
 export default function useTranslate() {
 	const { formatMessage } = useIntl();
 
-	const t = useCallback((id, params) => formatMessage({ id }, params), [formatMessage]);
+	const t = useCallback(
+		(id, params) => formatMessage({ id, defaultMessage: `[[i18n not found: ${id}]]` }, params),
+		[formatMessage]
+	);
 
 	return { t };
 }

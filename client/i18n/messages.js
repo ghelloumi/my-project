@@ -1,6 +1,8 @@
 import { LOCALES } from './locales';
 import enUs from './en_us';
+import frFr from './fr_fr';
 
 export const messages = {
-	[LOCALES.ENGLISH_US]: enUs
+	[LOCALES.EN_US]: enUs,
+	[LOCALES.FR_FR]: frFr
 };
