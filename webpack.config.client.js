@@ -8,17 +8,23 @@ const env = Object.keys(process.env)
   .filter((key) => key.startsWith('APP_'))
   .reduce((a, v) => ({ ...a, [v]: JSON.stringify(process.env[v]) }), {});
 
-const clientConfig = {
-  name: 'clientApp',
+const config = {
+  name: 'my-project',
   mode: 'development',
   devtool: 'eval-source-map',
-  entry: [
-    'webpack-hot-middleware/client?reload=true',
-    path.join(CURRENT_WORKING_DIR, '/apps/client/index.js')
-  ],
+  entry: {
+    client_app: [
+      'webpack-hot-middleware/client?reload=true',
+      path.join(CURRENT_WORKING_DIR, '/apps/client/index.js')
+    ],
+    translations_app: [
+      'webpack-hot-middleware/client?reload=true',
+      path.join(CURRENT_WORKING_DIR, '/apps/translations/index.js')
+    ]
+  },
   output: {
     path: path.join(CURRENT_WORKING_DIR, '/dist'),
-    filename: 'clientAppBundle.js',
+    filename: '[name].bundle.js',
     publicPath: '/dist/'
   },
   module: {
@@ -44,4 +50,4 @@ const clientConfig = {
     }
   }
 };
-module.exports = clientConfig;
+module.exports = config;
