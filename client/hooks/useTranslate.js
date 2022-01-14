@@ -14,7 +14,11 @@ export default function useTranslate() {
 	const { formatMessage } = useIntl();
 
 	const t = useCallback(
-		(id, params) => formatMessage({ id, defaultMessage: `[[i18n not found: ${id}]]` }, params),
+		(id, defaultMessage, params) =>
+			formatMessage(
+				{ id, defaultMessage: defaultMessage || `[[i18n not found: ${id}]]` },
+				defaultMessage === undefined ? params : defaultMessage
+			),
 		[formatMessage]
 	);
 
