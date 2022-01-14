@@ -1,12 +1,23 @@
 const path = require('path');
 
+const apps = å;
+
 const CURRENT_WORKING_DIR = process.cwd();
 const config = {
   mode: 'production',
-  entry: [path.join(CURRENT_WORKING_DIR, 'app/client/index.js')],
+  entry: {
+    client_app: [
+      'webpack-hot-middleware/client?reload=true',
+      path.join(CURRENT_WORKING_DIR, '/apps/client/index.js')
+    ],
+    translations_app: [
+      'webpack-hot-middleware/client?reload=true',
+      path.join(CURRENT_WORKING_DIR, '/apps/translations/index.js')
+    ]
+  },
   output: {
     path: path.join(CURRENT_WORKING_DIR, '/dist'),
-    filename: 'clientAppBundle.js',
+    filename: '[name].[contenthash].bundle.js',
     publicPath: '/dist/'
   },
   module: {
