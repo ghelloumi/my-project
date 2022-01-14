@@ -6,7 +6,7 @@ const config = {
   entry: [path.join(CURRENT_WORKING_DIR, 'app/client/index.js')],
   output: {
     path: path.join(CURRENT_WORKING_DIR, '/dist'),
-    filename: 'bundle.js',
+    filename: 'clientAppBundle.js',
     publicPath: '/dist/'
   },
   module: {
