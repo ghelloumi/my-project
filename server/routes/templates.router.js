@@ -4,11 +4,11 @@ import translationsTemplate from '../templates/translationsTemplate';
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
+router.get(process.env.APP_ROUTES_CLIENT_APP || '/', (req, res) => {
 	res.status(200).send(clientTemplate());
 });
 
-router.get('/server/translations', (req, res) => {
+router.get(process.env.APP_ROUTES_TRANSLATIONS_APP || '/server/translations', (req, res) => {
 	res.status(200).send(translationsTemplate());
 });
 

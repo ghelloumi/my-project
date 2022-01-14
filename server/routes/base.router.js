@@ -4,8 +4,11 @@ import { CURRENT_WORKING_DIR } from '../constants';
 
 const baseRouter = express.Router();
 
-baseRouter.get('/dist', express.static(path.join(CURRENT_WORKING_DIR, 'dist')));
-baseRouter.get('/server/health', (req, res) => {
+baseRouter.get(
+	process.env.APP_DIST || '/dist',
+	express.static(path.join(CURRENT_WORKING_DIR, 'dist'))
+);
+baseRouter.get(process.env.APP_ROUTES_SERVER_HEALTH || '/server/health', (req, res) => {
 	res.status(200).end('Hello server');
 });
 
