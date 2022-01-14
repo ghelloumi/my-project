@@ -1,7 +1,5 @@
 const path = require('path');
 
-const apps = å;
-
 const CURRENT_WORKING_DIR = process.cwd();
 const config = {
   mode: 'production',
