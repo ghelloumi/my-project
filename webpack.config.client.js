@@ -8,7 +8,7 @@ const env = Object.keys(process.env)
   .filter((key) => key.startsWith('APP_'))
   .reduce((a, v) => ({ ...a, [v]: JSON.stringify(process.env[v]) }), {});
 
-const config = {
+const clientConfig = {
   name: 'clientApp',
   mode: 'development',
   devtool: 'eval-source-map',
@@ -44,4 +44,4 @@ const config = {
     }
   }
 };
-module.exports = config;
+module.exports = clientConfig;
