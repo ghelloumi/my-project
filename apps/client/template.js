@@ -10,7 +10,7 @@ export default () => `<!doctype html>
       </head>
       <body>
       <div id="root"></div>
-      <script type="text/javascript" src="../../dist/bundle.js">
+      <script type="text/javascript" src="../../dist/clientAppBundle.js">
       </script>
       </body>
   </html>`;

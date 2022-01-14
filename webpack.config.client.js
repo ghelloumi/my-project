@@ -18,7 +18,7 @@ const clientConfig = {
   ],
   output: {
     path: path.join(CURRENT_WORKING_DIR, '/dist'),
-    filename: 'bundle.js',
+    filename: 'clientAppBundle.js',
     publicPath: '/dist/'
   },
   module: {
