@@ -11,7 +11,7 @@
     "build-storybook": "build-storybook",
     "lint": "eslint client",
     "lintfix": "eslint client --fix",
-    "prettier": "prettier --write \"src/**/*.js\"",
+    "prettier": "prettier --write \"apps/**/*.js\"",
     "add-translation": "babel-node ./apps/client/scripts/add.translation.js"
   },
   "repository": {

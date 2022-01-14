@@ -9,7 +9,7 @@ const env = Object.keys(process.env)
   .reduce((a, v) => ({ ...a, [v]: JSON.stringify(process.env[v]) }), {});
 
 const config = {
-  name: 'browser',
+  name: 'clientApp',
   mode: 'development',
   devtool: 'eval-source-map',
   entry: [
