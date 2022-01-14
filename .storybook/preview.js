@@ -1,6 +1,6 @@
 import { addDecorator, addParameters } from "@storybook/react";
 import { WithThemeProvider } from "storybook-addon-styled-components-themes";
-import theme from "../client/config/theme/theme";
+import theme from "../apps/client/config/theme/theme";
 
 export const parameters = {
 	actions: { argTypesRegex: "^on[A-Z].*" },

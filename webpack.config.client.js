@@ -14,7 +14,7 @@ const config = {
   devtool: 'eval-source-map',
   entry: [
     'webpack-hot-middleware/client?reload=true',
-    path.join(CURRENT_WORKING_DIR, 'client/index.js')
+    path.join(CURRENT_WORKING_DIR, '/apps/client/index.js')
   ],
   output: {
     path: path.join(CURRENT_WORKING_DIR, '/dist'),

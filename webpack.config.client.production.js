@@ -3,7 +3,7 @@ const path = require('path');
 const CURRENT_WORKING_DIR = process.cwd();
 const config = {
   mode: 'production',
-  entry: [path.join(CURRENT_WORKING_DIR, 'client/index.js')],
+  entry: [path.join(CURRENT_WORKING_DIR, 'app/client/index.js')],
   output: {
     path: path.join(CURRENT_WORKING_DIR, '/dist'),
     filename: 'bundle.js',

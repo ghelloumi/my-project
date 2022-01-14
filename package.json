@@ -12,7 +12,7 @@
     "lint": "eslint client",
     "lintfix": "eslint client --fix",
     "prettier": "prettier --write \"src/**/*.js\"",
-    "add-translation": "babel-node ./client/scripts/add.translation.js"
+    "add-translation": "babel-node ./apps/client/scripts/add.translation.js"
   },
   "repository": {
     "type": "git",
