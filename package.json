@@ -26,9 +26,11 @@
   "homepage": "https://github.com/ghelloumi/my-project#readme",
   "dependencies": {
     "@hot-loader/react-dom": "^17.0.1",
+    "cookie-parser": "~1.4.4",
     "dotenv": "^10.0.0",
     "express": "^4.17.2",
     "flat": "^5.0.2",
+    "morgan": "^1.10.0",
     "prop-types": "^15.8.1",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
