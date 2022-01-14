@@ -32,3 +32,6 @@
 ::1 - - [14/Jan/2022:12:07:24 +0000] "GET /client/translations HTTP/1.1" 404 158 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36"
 ::1 - - [14/Jan/2022:12:07:25 +0000] "GET /client/ HTTP/1.1" 200 392 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36"
 ::1 - - [14/Jan/2022:12:07:26 +0000] "GET /dist/bundle.js HTTP/1.1" 200 4744749 "http://localhost:3001/client/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36"
+::1 - - [14/Jan/2022:12:07:52 +0000] "GET /dist/main.e7248d60a1be35a5d43d.hot-update.json HTTP/1.1" 404 185 "http://localhost:3001/client/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36"
+::1 - - [14/Jan/2022:12:07:52 +0000] "GET /client/ HTTP/1.1" 404 146 "http://localhost:3001/client/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36"
+::1 - - [14/Jan/2022:12:07:52 +0000] "GET /__webpack_hmr HTTP/1.1" 200 - "http://localhost:3001/client/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36"
