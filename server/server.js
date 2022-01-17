@@ -17,16 +17,16 @@ const app = express();
 
 // morgan logger
 const accessLogStream = createWriteStream(
-  path.join(CURRENT_WORKING_DIR, 'server/logs/access.log'),
-  {
-    flags: 'a'
-  }
+	path.join(CURRENT_WORKING_DIR, 'server/logs/access.log'),
+	{
+		flags: 'a'
+	}
 );
 app.use(morgan('combined', { stream: accessLogStream }));
 
 // cors config
 const corsOptions = {
-  origin: 'http://localhost:8081'
+	origin: 'http://localhost:8081'
 };
 
 app.use(cors(corsOptions));
@@ -48,18 +48,18 @@ app.use('/', templateRouters);
 // connect to db
 // ${dbUserName}:${dbUserPassword}
 mongoose.connect(dbConfig.uri, {
-  useNewUrlParser: true
+	useNewUrlParser: true
 });
 
 const db = mongoose.connection;
 db.on('error', console.error.bind(console, 'connection error: '));
 db.once('open', () => {
-  console.log('Connected successfully');
+	console.log('Connected successfully');
 });
 
 app.use(translationsController);
 
 const port = process.env.APP_PORT || 3000;
 app.listen(port, () => {
-  console.log(`Server is running at port ${port}`);
+	console.log(`Server is running at port ${port}`);
 });
