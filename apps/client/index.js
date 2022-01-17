@@ -12,10 +12,10 @@ const store = configureStore();
 const locale = LOCALES.EN_US;
 
 render(
-  <Provider store={store}>
-    <IntlProvider messages={messages[locale]} locale={locale} defaultLocale={LOCALES.EN_US}>
-      <App />
-    </IntlProvider>
-  </Provider>,
-  document.getElementById('root')
+	<Provider store={store}>
+		<IntlProvider messages={messages[locale]} locale={locale} defaultLocale={LOCALES.EN_US}>
+			<App />
+		</IntlProvider>
+	</Provider>,
+	document.getElementById('root')
 );

@@ -9,8 +9,8 @@
     "start": "NODE_ENV=production node ./dist/server.generated.js",
     "storybook": "start-storybook -p 6006",
     "build-storybook": "build-storybook",
-    "lint": "eslint client",
-    "lintfix": "eslint client --fix",
+    "lint": "eslint apps",
+    "lintfix": "eslint apps --fix",
     "prettier": "prettier --write \"apps/**/*.js\"",
     "add-translation": "babel-node ./apps/client/scripts/add.translation.js"
   },

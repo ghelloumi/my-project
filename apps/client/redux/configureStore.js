@@ -8,22 +8,22 @@ import { composeWithDevTools } from 'redux-devtools-extension';
 import mainReducer from './main/mainReducer';
 
 const enhancer =
-  process.env.APP_ENV === 'local'
-    ? composeWithDevTools(applyMiddleware(thunk))
-    : applyMiddleware(thunk);
+	process.env.APP_ENV === 'local'
+		? composeWithDevTools(applyMiddleware(thunk))
+		: applyMiddleware(thunk);
 
 const reducers = combineReducers({
-  mainReducer
+	mainReducer
 });
 
 const persistConfig = {
-  key: 'root',
-  storage
+	key: 'root',
+	storage
 };
 
 export default function configureStore(preloadedStore) {
-  const persistedReducer = persistReducer(persistConfig, reducers);
-  const store = createStore(persistedReducer, preloadedStore, enhancer);
-  persistStore(store);
-  return store;
+	const persistedReducer = persistReducer(persistConfig, reducers);
+	const store = createStore(persistedReducer, preloadedStore, enhancer);
+	persistStore(store);
+	return store;
 }
