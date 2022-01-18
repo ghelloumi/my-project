@@ -51,8 +51,6 @@ const App = ({}) => {
 		);
 	};
 
-	console.log(selectedTranslations);
-
 	return (
 		<div>
 			<select onChange={onLocaleSelect} value={selectedTranslations.locale}>
