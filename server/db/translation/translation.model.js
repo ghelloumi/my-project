@@ -7,18 +7,25 @@ const TranslationSchema = new mongoose.Schema({
 	},
 	translations: [
 		{
-			key: {
+			sectionName: {
 				type: String,
 				required: true
 			},
-			value: {
-				type: String,
-				required: true
-			},
-			description: {
-				type: String,
-				default: ''
-			}
+			translationKeys: [
+				{
+					key: {
+						type: String,
+						required: true
+					},
+					value: {
+						type: String,
+						required: true
+					},
+					description: {
+						type: String
+					}
+				}
+			]
 		}
 	]
 });

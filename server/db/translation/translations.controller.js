@@ -3,7 +3,7 @@ import TranslationModel from './translation.model';
 
 const app = express();
 
-app.post('/add_translation', async (request, response) => {
+app.post('/translations/add_translation', async (request, response) => {
 	const translation = new TranslationModel(request.body);
 
 	try {
@@ -14,11 +14,65 @@ app.post('/add_translation', async (request, response) => {
 	}
 });
 
-app.get('/translations', async (request, response) => {
-	const translations = await TranslationModel.find({});
-
+app.get('/translations/get_translations', async (request, response) => {
 	try {
+		const translations = await TranslationModel.find({});
 		response.send(translations);
+	} catch (error) {
+		response.status(500).send(error);
+	}
+});
+
+app.put('/translations/add_translation_key', async (request, response) => {
+	const {
+		translationLocale,
+		translationSection,
+		translationKey,
+		translationValue,
+		translationDescription
+	} = request.body;
+
+	const errorMessage = `Key ${translationKey} already exists in ${translationSection} translations for ${translationLocale}`;
+	const errorMessage2 = `Translation section ${translationSection} don't exist`;
+	try {
+		const translation = await TranslationModel.findOne({
+			locale: translationLocale,
+			translations: {
+				$elemMatch: {
+					sectionName: translationSection,
+					'translationKeys.key': translationKey
+				}
+			}
+		});
+
+		if (translation) {
+			response.status(422).send({
+				errorMessage
+			});
+		} else {
+			// the update
+
+			const newTranslationKey = {
+				key: translationKey,
+				value: translationValue,
+				description: translationDescription
+			};
+			TranslationModel.updateOne(
+				{ locale: translationLocale, 'translations.sectionName': translationSection },
+				{
+					$push: { 'translations.$.translationKeys': newTranslationKey }
+				},
+				(err, doc) => {
+					if (doc.modifiedCount) {
+						response.status(200).send('ok');
+					} else {
+						response.status(422).send({
+							errorMessage2
+						});
+					}
+				}
+			);
+		}
 	} catch (error) {
 		response.status(500).send(error);
 	}
