@@ -19,6 +19,25 @@ const AddNewTranslationKeyInput = styled.input`
 	padding: 2px 5px;
 `;
 
+const KeyContainer = styled.div`
+	position: relative;
+`;
+
+const RemoveButton = styled.button`
+	position: absolute;
+	left: 9px;
+	height: 16px;
+	width: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: #ff9c9c;
+	border: 1px solid #ff6767;
+	cursor: pointer;
+	font-weight: bold;
+	top: 1px;
+`;
+
 const TableBody = ({ selectedTranslations, translationSection, getTranslations }) => {
 	const initValues = {
 		translationKey: '',
@@ -63,13 +82,39 @@ const TableBody = ({ selectedTranslations, translationSection, getTranslations }
 		}
 	};
 
+	const removeTranslation = async (key) => {
+		try {
+			const params = {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				mode: 'cors',
+				cache: 'default',
+				body: JSON.stringify({
+					translationKey: key,
+					translationSection,
+					translationLocale: selectedTranslations.locale
+				})
+			};
+
+			await fetch('/translations/remove_translation_key', params);
+			getTranslations();
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
 	return (
 		<tbody>
 			{selectedTranslations.translations
 				.find((e) => e.sectionName.toLowerCase() === translationSection.toLowerCase())
 				.translationKeys.map((translation) => (
 					<tr key={translation.key} className="Translations__section">
-						<td>{translation.key}</td>
+						<td>
+							<KeyContainer>
+								<RemoveButton onClick={() => removeTranslation(translation.key)}>-</RemoveButton>
+								<span>{translation.key}</span>
+							</KeyContainer>
+						</td>
 						<td>{translation.value}</td>
 						<td>{translation.description}</td>
 					</tr>
