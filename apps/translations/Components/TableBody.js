@@ -19,22 +19,47 @@ const AddNewTranslationKeyInput = styled.input`
 	padding: 2px 5px;
 `;
 
-const TableBody = ({ selectedTranslations, translationSection }) => {
+const TableBody = ({ selectedTranslations, translationSection, getTranslations }) => {
+	const initValues = {
+		translationKey: '',
+		translationValue: '',
+		translationDescription: ''
+	};
+
 	const [addingNewTranslationKey, setAddingNewTranslationKey] = useState(false);
-	const [values, setValues] = useState({ key: '', value: '', description: '' });
-	const [errors, setErrors] = useState({ key: false, value: false });
+	const [values, setValues] = useState(initValues);
+	const [errors, setErrors] = useState({ translationKey: false, translationValue: false });
 
 	const onChangeHandle = (event) => {
 		setValues((prevState) => ({ ...prevState, [event.target.name]: event.target.value }));
 	};
 
-	const addTranslation = () => {
-		const { key, value } = values;
-		if (key && value) {
-			setErrors({ key: false, value: false });
-			setAddingNewTranslationKey(false);
+	const addTranslation = async () => {
+		const { translationKey, translationValue } = values;
+		if (translationKey && translationValue) {
+			try {
+				const params = {
+					method: 'PUT',
+					headers: { 'Content-Type': 'application/json' },
+					mode: 'cors',
+					cache: 'default',
+					body: JSON.stringify({
+						...values,
+						translationSection,
+						translationLocale: selectedTranslations.locale
+					})
+				};
+
+				await fetch('/translations/add_translation_key', params);
+				setErrors({ translationKey: false, translationValue: false });
+				setAddingNewTranslationKey(false);
+				setValues(initValues);
+				getTranslations();
+			} catch (e) {
+				console.error(e);
+			}
 		} else {
-			setErrors({ key: !key, value: !value });
+			setErrors({ translationKey: !translationKey, translationValue: !translationValue });
 		}
 	};
 
@@ -55,26 +80,26 @@ const TableBody = ({ selectedTranslations, translationSection }) => {
 						<td>
 							<AddNewTranslationKeyInput
 								type="text"
-								name="key"
-								value={values.key}
+								name="translationKey"
+								value={values.translationKey}
 								onChange={onChangeHandle}
-								error={errors.key}
+								error={errors.translationKey}
 							/>
 						</td>
 						<td>
 							<AddNewTranslationKeyInput
 								type="text"
-								name="value"
-								value={values.value}
+								name="translationValue"
+								value={values.translationValue}
 								onChange={onChangeHandle}
-								error={errors.value}
+								error={errors.translationValue}
 							/>
 						</td>
 						<td>
 							<AddNewTranslationKeyInput
 								type="text"
-								name="description"
-								value={values.description}
+								name="translationDescription"
+								value={values.translationDescription}
 								onChange={onChangeHandle}
 							/>
 						</td>
@@ -107,7 +132,8 @@ const TableBody = ({ selectedTranslations, translationSection }) => {
 
 TableBody.propTypes = {
 	selectedTranslations: PropTypes.object,
-	translationSection: PropTypes.string
+	translationSection: PropTypes.string,
+	getTranslations: PropTypes.func
 };
 
 export default TableBody;

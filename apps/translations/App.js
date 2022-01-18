@@ -22,8 +22,8 @@ const App = ({}) => {
 	const [translations, setTranslations] = useState([]);
 	const [selectedTranslations, setSelectedTranslations] = useState('');
 
-	useEffect(() => {
-		if (!translations.length) {
+	const getTranslations = async () => {
+		try {
 			const myHeaders = new Headers();
 			const params = {
 				method: 'GET',
@@ -32,16 +32,18 @@ const App = ({}) => {
 				cache: 'default'
 			};
 
-			(async () => {
-				try {
-					const response = await fetch('/translations/get_translations', params);
-					const data = await response.json();
-					setTranslations(data);
-					setSelectedTranslations(data[0]);
-				} catch (e) {
-					console.error(e);
-				}
-			})();
+			const response = await fetch('/translations/get_translations', params);
+			const data = await response.json();
+			setTranslations(data);
+			setSelectedTranslations(data[0]);
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
+	useEffect(() => {
+		if (!translations.length) {
+			getTranslations();
 		}
 	}, [translations]);
 
@@ -84,6 +86,7 @@ const App = ({}) => {
 								<TableBody
 									selectedTranslations={selectedTranslations}
 									translationSection={translationSection}
+									getTranslations={getTranslations}
 								/>
 							</TranslationsTable>
 						</div>

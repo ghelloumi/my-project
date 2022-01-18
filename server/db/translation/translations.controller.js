@@ -32,6 +32,14 @@ app.put('/translations/add_translation_key', async (request, response) => {
 		translationDescription
 	} = request.body;
 
+	console.log({
+		translationLocale,
+		translationSection,
+		translationKey,
+		translationValue,
+		translationDescription
+	});
+
 	const errorMessage = `Key ${translationKey} already exists in ${translationSection} translations for ${translationLocale}`;
 	const errorMessage2 = `Translation section ${translationSection} don't exist`;
 	try {
