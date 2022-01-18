@@ -8,7 +8,7 @@ app.post('/translations/add_translation', async (request, response) => {
 
 	try {
 		await translation.save();
-		response.send(translation);
+		response.status(201).send(translation);
 	} catch (error) {
 		response.status(500).send(error);
 	}
@@ -17,7 +17,7 @@ app.post('/translations/add_translation', async (request, response) => {
 app.get('/translations/get_translations', async (request, response) => {
 	try {
 		const translations = await TranslationModel.find({});
-		response.send(translations);
+		response.status(200).send(translations);
 	} catch (error) {
 		response.status(500).send(error);
 	}
@@ -31,14 +31,6 @@ app.put('/translations/add_translation_key', async (request, response) => {
 		translationValue,
 		translationDescription
 	} = request.body;
-
-	console.log({
-		translationLocale,
-		translationSection,
-		translationKey,
-		translationValue,
-		translationDescription
-	});
 
 	const errorMessage = `Key ${translationKey} already exists in ${translationSection} translations for ${translationLocale}`;
 	const errorMessage2 = `Translation section ${translationSection} don't exist`;
@@ -59,7 +51,6 @@ app.put('/translations/add_translation_key', async (request, response) => {
 			});
 		} else {
 			// the update
-
 			const newTranslationKey = {
 				key: translationKey,
 				value: translationValue,
@@ -72,7 +63,7 @@ app.put('/translations/add_translation_key', async (request, response) => {
 				},
 				(err, doc) => {
 					if (doc.modifiedCount) {
-						response.status(200).send('ok');
+						response.status(201).send('created');
 					} else {
 						response.status(422).send({
 							errorMessage2
@@ -81,6 +72,29 @@ app.put('/translations/add_translation_key', async (request, response) => {
 				}
 			);
 		}
+	} catch (error) {
+		response.status(500).send(error);
+	}
+});
+
+app.post('/translations/remove_translation_key', async (request, response) => {
+	const { translationLocale, translationSection, translationKey } = request.body;
+	const errorMessage = `Key ${translationKey} do not exist in ${translationSection} translations for ${translationLocale}`;
+
+	try {
+		TranslationModel.updateOne(
+			{ locale: translationLocale, 'translations.sectionName': translationSection },
+			{
+				$pull: { 'translations.$.translationKeys': { key: translationKey } }
+			},
+			(err, doc) => {
+				if (doc.modifiedCount) {
+					response.status(200).send('ok');
+				} else {
+					response.status(404).send(errorMessage);
+				}
+			}
+		);
 	} catch (error) {
 		response.status(500).send(error);
 	}
