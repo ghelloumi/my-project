@@ -15,13 +15,27 @@ const AddNewTranslationKeyInput = styled.input`
 	box-sizing: border-box;
 	border-radius: 0;
 	border: 0;
+	background: ${({ error }) => error && '#ff00001f'};
+	padding: 2px 5px;
 `;
 
 const TableBody = ({ selectedTranslations, translationSection }) => {
 	const [addingNewTranslationKey, setAddingNewTranslationKey] = useState(false);
+	const [values, setValues] = useState({ key: '', value: '', description: '' });
+	const [errors, setErrors] = useState({ key: false, value: false });
+
+	const onChangeHandle = (event) => {
+		setValues((prevState) => ({ ...prevState, [event.target.name]: event.target.value }));
+	};
 
 	const addTranslation = () => {
-		setAddingNewTranslationKey(false);
+		const { key, value } = values;
+		if (key && value) {
+			setErrors({ key: false, value: false });
+			setAddingNewTranslationKey(false);
+		} else {
+			setErrors({ key: !key, value: !value });
+		}
 	};
 
 	return (
@@ -39,13 +53,30 @@ const TableBody = ({ selectedTranslations, translationSection }) => {
 				<Fragment>
 					<tr>
 						<td>
-							<AddNewTranslationKeyInput type="text" />
+							<AddNewTranslationKeyInput
+								type="text"
+								name="key"
+								value={values.key}
+								onChange={onChangeHandle}
+								error={errors.key}
+							/>
 						</td>
 						<td>
-							<AddNewTranslationKeyInput type="text" />
+							<AddNewTranslationKeyInput
+								type="text"
+								name="value"
+								value={values.value}
+								onChange={onChangeHandle}
+								error={errors.value}
+							/>
 						</td>
 						<td>
-							<AddNewTranslationKeyInput type="text" />
+							<AddNewTranslationKeyInput
+								type="text"
+								name="description"
+								value={values.description}
+								onChange={onChangeHandle}
+							/>
 						</td>
 					</tr>
 					<tr>
