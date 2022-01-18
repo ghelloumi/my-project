@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
-import { Fragment, useState } from 'react';
+import { Fragment, memo, useState } from 'react';
+import ModifiableCell from './ModifiableCell';
 
 const AddTranslationKey = styled.button`
 	text-align: center;
@@ -58,7 +59,7 @@ const TableBody = ({ selectedTranslations, translationSection, getTranslations }
 		if (translationKey && translationValue) {
 			try {
 				const params = {
-					method: 'PUT',
+					method: 'POST',
 					headers: { 'Content-Type': 'application/json' },
 					mode: 'cors',
 					cache: 'default',
@@ -85,7 +86,7 @@ const TableBody = ({ selectedTranslations, translationSection, getTranslations }
 	const removeTranslation = async (key) => {
 		try {
 			const params = {
-				method: 'POST',
+				method: 'DELETE',
 				headers: { 'Content-Type': 'application/json' },
 				mode: 'cors',
 				cache: 'default',
@@ -97,6 +98,29 @@ const TableBody = ({ selectedTranslations, translationSection, getTranslations }
 			};
 
 			await fetch('/translations/remove_translation_key', params);
+			getTranslations();
+		} catch (e) {
+			console.error(e);
+		}
+	};
+
+	const updateField = async (fieldToUpdate, newFieldValue, translationKey) => {
+		try {
+			const params = {
+				method: 'PATCH',
+				headers: { 'Content-Type': 'application/json' },
+				mode: 'cors',
+				cache: 'default',
+				body: JSON.stringify({
+					fieldToUpdate,
+					newFieldValue,
+					translationKey,
+					translationSection,
+					translationLocale: selectedTranslations.locale
+				})
+			};
+
+			await fetch('/translations/update_translation_key', params);
 			getTranslations();
 		} catch (e) {
 			console.error(e);
@@ -115,8 +139,16 @@ const TableBody = ({ selectedTranslations, translationSection, getTranslations }
 								<span>{translation.key}</span>
 							</KeyContainer>
 						</td>
-						<td>{translation.value}</td>
-						<td>{translation.description}</td>
+						<ModifiableCell
+							value={translation.value}
+							fieldToUpdate="value"
+							updateField={(value) => updateField('value', value, translation.key)}
+						/>
+						<ModifiableCell
+							value={translation.description}
+							fieldToUpdate="description"
+							updateField={(newValue) => updateField('description', newValue, translation.key)}
+						/>
 					</tr>
 				))}
 			{addingNewTranslationKey ? (
@@ -181,4 +213,4 @@ TableBody.propTypes = {
 	getTranslations: PropTypes.func
 };
 
-export default TableBody;
+export default memo(TableBody);

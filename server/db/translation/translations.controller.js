@@ -23,7 +23,7 @@ app.get('/translations/get_translations', async (request, response) => {
 	}
 });
 
-app.put('/translations/add_translation_key', async (request, response) => {
+app.post('/translations/add_translation_key', async (request, response) => {
 	const {
 		translationLocale,
 		translationSection,
@@ -77,7 +77,7 @@ app.put('/translations/add_translation_key', async (request, response) => {
 	}
 });
 
-app.post('/translations/remove_translation_key', async (request, response) => {
+app.delete('/translations/remove_translation_key', async (request, response) => {
 	const { translationLocale, translationSection, translationKey } = request.body;
 	const errorMessage = `Key ${translationKey} do not exist in ${translationSection} translations for ${translationLocale}`;
 
@@ -95,6 +95,30 @@ app.post('/translations/remove_translation_key', async (request, response) => {
 				}
 			}
 		);
+	} catch (error) {
+		response.status(500).send(error);
+	}
+});
+
+app.patch('/translations/update_translation_key', async (request, response) => {
+	const { translationLocale, translationSection, translationKey, newFieldValue, fieldToUpdate } =
+		request.body;
+
+	try {
+		await TranslationModel.findOneAndUpdate(
+			{
+				locale: translationLocale,
+				'translations.sectionName': translationSection
+			},
+			{
+				$set: { [`translations.$.translationKeys.$[arr].${fieldToUpdate}`]: newFieldValue }
+			},
+			{
+				arrayFilters: [{ 'arr.key': translationKey }]
+			}
+		);
+
+		response.status(200).send('ok');
 	} catch (error) {
 		response.status(500).send(error);
 	}
