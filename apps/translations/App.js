@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
 import TableBody from './Components/TableBody';
+import newLocaleFixture from './newLocaleFixture.json';
 
 const TranslationsTable = styled.table`
 	border: 1px solid black;
@@ -18,9 +19,10 @@ const TranslationsTable = styled.table`
 const TRANSLATIONS_SECTIONS = ['Common', 'Atoms', 'Molecules', 'Organisms', 'Pages'];
 const TRANSLATIONS_TABLE_TITLES = ['Key', 'Value', 'Description'];
 
-const App = ({}) => {
+const App = () => {
 	const [translations, setTranslations] = useState([]);
 	const [selectedTranslations, setSelectedTranslations] = useState('');
+	const [newLocale, setNewLocale] = useState('');
 
 	const getTranslations = async () => {
 		try {
@@ -53,6 +55,28 @@ const App = ({}) => {
 		);
 	};
 
+	const addTranslation = async () => {
+		if (newLocale) {
+			try {
+				const params = {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/json' },
+					mode: 'cors',
+					cache: 'default',
+					body: JSON.stringify({
+						...newLocaleFixture,
+						locale: newLocale
+					})
+				};
+
+				await fetch('/translations/add_translation', params);
+			} catch (e) {
+				console.error(e);
+			}
+			getTranslations();
+		}
+	};
+
 	return (
 		<div>
 			<select onChange={onLocaleSelect} value={selectedTranslations.locale}>
@@ -62,6 +86,11 @@ const App = ({}) => {
 					</option>
 				))}
 			</select>
+			<div>
+				Add Translation:
+				<input value={newLocale} onChange={(event) => setNewLocale(event.target.value)} />
+				<button onClick={addTranslation}>Add new translation</button>
+			</div>
 			<div>
 				<p>
 					Selected Locale: <span>{selectedTranslations.locale}</span>

@@ -1,0 +1,30 @@
+{
+	"locale": "",
+	"translations": [
+		{
+			"sectionName": "Common",
+			"translationKeys": [
+			]
+		},
+		{
+			"sectionName": "Atoms",
+			"translationKeys": [
+			]
+		},
+		{
+			"sectionName": "Molecules",
+			"translationKeys": [
+			]
+		},
+		{
+			"sectionName": "Organisms",
+			"translationKeys": [
+			]
+		},
+		{
+			"sectionName": "Pages",
+			"translationKeys": [
+			]
+		}
+	]
+}
