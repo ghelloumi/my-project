@@ -64,15 +64,63 @@ const App = () => {
 	};
 
 	const addNewTranslationKey = (locale, section, values) => {
-		addNewTranslationKeyService(locale, section, values).then(getTranslations);
+		addNewTranslationKeyService(locale, section, values).then(() => {
+			setSelectedTranslations((prevState) => ({
+				...prevState,
+				translations: prevState.translations.map((e) => {
+					if (e.sectionName === section) {
+						return {
+							...e,
+							translationKeys: [...e.translationKeys, values]
+						};
+					}
+					return e;
+				})
+			}));
+		});
 	};
 
 	const removeTranslationKey = (locale, section, key) => {
-		removeTranslationKeyService(locale, section, key).then(getTranslations);
+		removeTranslationKeyService(locale, section, key).then(() => {
+			setSelectedTranslations((prevState) => ({
+				...prevState,
+				translations: prevState.translations.map((e) => {
+					if (e.sectionName === section) {
+						return {
+							...e,
+							translationKeys: e.translationKeys.filter(
+								(translationKey) => translationKey.key !== key
+							)
+						};
+					}
+					return e;
+				})
+			}));
+		});
 	};
 
 	const updateTranslationKeyField = (locale, section, key, value, fieldToUpdate) => {
-		updateFieldService(locale, section, key, value, fieldToUpdate).then(getTranslations);
+		updateFieldService(locale, section, key, value, fieldToUpdate).then(() => {
+			setSelectedTranslations((prevState) => ({
+				...prevState,
+				translations: prevState.translations.map((e) => {
+					if (e.sectionName === section) {
+						return {
+							...e,
+							translationKeys: e.translationKeys.map((translationKey) =>
+								translationKey.key === key
+									? {
+											...translationKey,
+											[fieldToUpdate === 'value' ? 'value' : 'description']: value
+									  }
+									: translationKey
+							)
+						};
+					}
+					return e;
+				})
+			}));
+		});
 	};
 
 	useEffect(() => {

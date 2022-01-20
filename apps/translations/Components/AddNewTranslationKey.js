@@ -17,6 +17,7 @@ const AddNewTranslationKeyInput = styled.input`
 	border: 0;
 	background: ${({ error }) => error && '#ff00001f'};
 	padding: 2px 5px;
+	text-align: center;
 `;
 
 const AddNewTranslationKey = ({ addTranslationKey }) => {

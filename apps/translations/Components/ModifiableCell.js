@@ -16,6 +16,7 @@ const ModifiableCell = ({ name, currentValue, updateField }) => {
 	const [clicked, setClicked] = useState(false);
 	const [value, _setValue] = useState(currentValue);
 	const valueRef = useRef(value);
+
 	const setValue = (data) => {
 		valueRef.current = data;
 		_setValue(data);
@@ -46,11 +47,11 @@ const ModifiableCell = ({ name, currentValue, updateField }) => {
 		};
 
 		document.addEventListener('mousedown', handleClickOutside);
-		input.current?.addEventListener('keyup', handleEnterClick);
+		document.addEventListener('keyup', handleEnterClick);
 
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside);
-			input.current?.removeEventListener('keyup', handleEnterClick);
+			document.removeEventListener('keyup', handleEnterClick);
 		};
 	}, []);
 
@@ -68,7 +69,7 @@ const ModifiableCell = ({ name, currentValue, updateField }) => {
 
 	const selectedInputProps = {
 		ref: input,
-		value,
+		value: currentValue,
 		onChange: (e) => setValue(e.target.value),
 		isSelected: true
 	};
