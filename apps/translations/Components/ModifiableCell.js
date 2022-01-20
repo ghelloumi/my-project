@@ -2,76 +2,88 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import { useEffect, useRef, useState } from 'react';
 
-const Button = styled.button`
-	background: none;
-	border: none;
-	width: 100%;
-	padding: 4px 0;
-	cursor: pointer;
-`;
-
 const Input = styled.input`
 	border: none;
 	width: 100%;
-	background: #4caf5024;
+	background: ${({ isSelected }) => (isSelected ? '#4caf5024' : 'none')};
 	text-align: center;
 	padding: 4px 0;
+	display: block;
 `;
 
-const ModifiableCell = ({ value, updateField }) => {
+const ModifiableCell = ({ name, currentValue, updateField }) => {
+	// Hooks
 	const [clicked, setClicked] = useState(false);
-	const [newValue, setNewValue] = useState(value);
-
-	const input = useRef();
-
-	const handleClick = () => {
-		setClicked(true);
+	const [value, _setValue] = useState(currentValue);
+	const valueRef = useRef(value);
+	const setValue = (data) => {
+		valueRef.current = data;
+		_setValue(data);
 	};
+	const input = useRef();
 
 	useEffect(() => {
 		const handleClickOutside = (event) => {
 			if (input.current && !input.current?.contains(event.target)) {
-				setClicked(false);
+				event.preventDefault();
+
+				if ((name === 'value' && valueRef.current) || name === 'description') {
+					setClicked(false);
+					updateField(valueRef.current);
+				}
 			}
 		};
 
 		const handleEnterClick = (event) => {
 			if (event.keyCode === 13) {
 				event.preventDefault();
-				setClicked(false);
+
+				if ((name === 'value' && valueRef.current) || name === 'description') {
+					setClicked(false);
+					updateField(valueRef.current);
+				}
 			}
 		};
 
 		document.addEventListener('mousedown', handleClickOutside);
-		document.addEventListener('keyup', handleEnterClick);
+		input.current?.addEventListener('keyup', handleEnterClick);
+
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside);
-			document.removeEventListener('keyup', handleClickOutside);
+			input.current?.removeEventListener('keyup', handleEnterClick);
 		};
-	}, [input]);
+	}, []);
 
 	useEffect(() => {
 		if (clicked) {
 			input.current.select();
-		} else {
-			updateField(newValue);
 		}
-	}, [clicked, input]);
+	}, [clicked]);
+
+	const inputProps = {
+		type: 'submit',
+		onClick: () => setClicked(true),
+		value: currentValue
+	};
+
+	const selectedInputProps = {
+		ref: input,
+		value,
+		onChange: (e) => setValue(e.target.value),
+		isSelected: true
+	};
 
 	return (
 		<td>
-			{clicked ? (
-				<Input ref={input} value={newValue} onChange={(e) => setNewValue(e.target.value)} />
-			) : (
-				<Button onClick={handleClick}>{value}</Button>
-			)}
+			<Input {...(clicked ? selectedInputProps : inputProps)} />
 		</td>
 	);
 };
 
 ModifiableCell.propTypes = {
-	updateField: PropTypes.func,
-	value: PropTypes.string
+	name: PropTypes.string.isRequired,
+	updateField: PropTypes.func.isRequired,
+	currentValue: PropTypes.string.isRequired
 };
 
 export default ModifiableCell;

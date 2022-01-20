@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
+import _isEmpty from 'lodash/isEmpty';
 import TableBody from './Components/TableBody';
 import newLocaleFixture from './newLocaleFixture.json';
+import {
+	addNewLocaleService,
+	addNewTranslationKeyService,
+	getTranslationsService,
+	removeTranslationKeyService,
+	updateFieldService
+} from './translations.service';
+import AddNewLocale from './Components/AddNewLocale';
 
 const TranslationsTable = styled.table`
 	border: 1px solid black;
@@ -16,31 +25,54 @@ const TranslationsTable = styled.table`
 	}
 `;
 
+const TableHead = styled.th`
+	background: #efefef;
+`;
+
 const TRANSLATIONS_SECTIONS = ['Common', 'Atoms', 'Molecules', 'Organisms', 'Pages'];
 const TRANSLATIONS_TABLE_TITLES = ['Key', 'Value', 'Description'];
 
 const App = () => {
+	// Hooks
 	const [translations, setTranslations] = useState([]);
-	const [selectedTranslations, setSelectedTranslations] = useState('');
-	const [newLocale, setNewLocale] = useState('');
+	const [selectedTranslations, setSelectedTranslations] = useState(null);
 
-	const getTranslations = async () => {
-		try {
-			const myHeaders = new Headers();
-			const params = {
-				method: 'GET',
-				headers: myHeaders,
-				mode: 'cors',
-				cache: 'default'
-			};
+	// Functions
+	const getTranslations = () => {
+		getTranslationsService().then((res) => {
+			if (res.length) {
+				setTranslations(res);
+				setSelectedTranslations(res[0]);
+			}
+		});
+	};
 
-			const response = await fetch('/translations/get_translations', params);
-			const data = await response.json();
-			setTranslations(data);
-			setSelectedTranslations(data[0]);
-		} catch (e) {
-			console.error(e);
+	const onLocaleSelect = (event) => {
+		setSelectedTranslations(
+			translations.find((translation) => translation.locale === event.target.value)
+		);
+	};
+
+	const addNewLocale = (newLocale) => {
+		if (newLocale) {
+			addNewLocaleService(newLocaleFixture, newLocale).then(async (response) => {
+				const newTranslation = await response;
+				setTranslations((prevState) => [...prevState, newTranslation]);
+				setSelectedTranslations(newTranslation);
+			});
 		}
+	};
+
+	const addNewTranslationKey = (locale, section, values) => {
+		addNewTranslationKeyService(locale, section, values).then(getTranslations);
+	};
+
+	const removeTranslationKey = (locale, section, key) => {
+		removeTranslationKeyService(locale, section, key).then(getTranslations);
+	};
+
+	const updateTranslationKeyField = (locale, section, key, value, fieldToUpdate) => {
+		updateFieldService(locale, section, key, value, fieldToUpdate).then(getTranslations);
 	};
 
 	useEffect(() => {
@@ -49,57 +81,28 @@ const App = () => {
 		}
 	}, [translations]);
 
-	const onLocaleSelect = (event) => {
-		setSelectedTranslations(
-			translations.find((translation) => translation.locale === event.target.value)
-		);
-	};
-
-	const addTranslation = async () => {
-		if (newLocale) {
-			try {
-				const params = {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json' },
-					mode: 'cors',
-					cache: 'default',
-					body: JSON.stringify({
-						...newLocaleFixture,
-						locale: newLocale
-					})
-				};
-
-				await fetch('/translations/add_translation', params);
-			} catch (e) {
-				console.error(e);
-			}
-			getTranslations();
-		}
-	};
+	const { locale: translationLocale } = selectedTranslations || {};
 
 	return (
 		<div>
-			<select onChange={onLocaleSelect} value={selectedTranslations.locale}>
-				{translations.map((translation) => (
-					<option key={translation.locale} value={translation.locale}>
-						{translation.locale}
-					</option>
-				))}
+			<select onChange={onLocaleSelect} value={translationLocale}>
+				{translations &&
+					translations.map((translation) => (
+						<option key={translation.locale} value={translation.locale}>
+							{translation.locale}
+						</option>
+					))}
 			</select>
-			<div>
-				Add Translation:
-				<input value={newLocale} onChange={(event) => setNewLocale(event.target.value)} />
-				<button onClick={addTranslation}>Add new translation</button>
-			</div>
+			<AddNewLocale addNewLocale={addNewLocale} />
 			<div>
 				<p>
-					Selected Locale: <span>{selectedTranslations.locale}</span>
+					Selected Locale: <span>{translationLocale}</span>
 				</p>
 				<p>Translations:</p>
-				{selectedTranslations &&
-					TRANSLATIONS_SECTIONS.map((translationSection) => (
-						<div key={translationSection} className="Translations__container">
-							<p>{translationSection}</p>
+				{!_isEmpty(selectedTranslations) &&
+					TRANSLATIONS_SECTIONS.map((section) => (
+						<div key={section} className="Translations__container">
+							<p>{section}</p>
 							<TranslationsTable
 								className="Translations__Table"
 								width="100%"
@@ -108,14 +111,19 @@ const App = () => {
 								<thead>
 									<tr>
 										{TRANSLATIONS_TABLE_TITLES.map((translationsTableTitle) => (
-											<th key={translationsTableTitle}>{translationsTableTitle}</th>
+											<TableHead key={translationsTableTitle}>{translationsTableTitle}</TableHead>
 										))}
 									</tr>
 								</thead>
 								<TableBody
-									selectedTranslations={selectedTranslations}
-									translationSection={translationSection}
-									getTranslations={getTranslations}
+									locale={translationLocale}
+									section={section}
+									selectedTranslationsSection={selectedTranslations.translations.find(
+										(e) => e.sectionName === section
+									)}
+									addNewTranslationKey={addNewTranslationKey}
+									removeTranslationKey={removeTranslationKey}
+									updateTranslationKeyField={updateTranslationKeyField}
 								/>
 							</TranslationsTable>
 						</div>

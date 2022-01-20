@@ -1,0 +1,97 @@
+export const addNewLocaleService = async (newLocaleFixture, newLocaleName) => {
+	try {
+		const params = {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			mode: 'cors',
+			cache: 'default',
+			body: JSON.stringify({
+				...newLocaleFixture,
+				locale: newLocaleName
+			})
+		};
+
+		const response = await fetch('/translations/add_locale', params);
+		return await response.json();
+	} catch (e) {
+		console.error(e);
+	}
+};
+
+export const getTranslationsService = async () => {
+	try {
+		const params = {
+			method: 'GET',
+			headers: { 'Content-Type': 'application/json' },
+			mode: 'cors',
+			cache: 'default'
+		};
+
+		const response = await fetch('/translations/get_translations', params);
+		return await response.json();
+	} catch (e) {
+		return e;
+	}
+};
+
+export const addNewTranslationKeyService = async (locale, section, newTranslationKeyValues) => {
+	try {
+		const params = {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			mode: 'cors',
+			cache: 'default',
+			body: JSON.stringify({
+				...newTranslationKeyValues,
+				section,
+				locale
+			})
+		};
+
+		await fetch('/translations/add_translation_key', params);
+	} catch (e) {
+		console.error(e);
+	}
+};
+
+export const removeTranslationKeyService = async (locale, section, key) => {
+	try {
+		const params = {
+			method: 'DELETE',
+			headers: { 'Content-Type': 'application/json' },
+			mode: 'cors',
+			cache: 'default',
+			body: JSON.stringify({
+				translationKey: key,
+				translationSection: section,
+				translationLocale: locale
+			})
+		};
+
+		await fetch('/translations/remove_translation_key', params);
+	} catch (e) {
+		console.error(e);
+	}
+};
+
+export const updateFieldService = async (locale, section, key, value, fieldToUpdate) => {
+	try {
+		const params = {
+			method: 'PATCH',
+			headers: { 'Content-Type': 'application/json' },
+			mode: 'cors',
+			cache: 'default',
+			body: JSON.stringify({
+				locale,
+				section,
+				key,
+				value,
+				fieldToUpdate
+			})
+		};
+
+		await fetch('/translations/update_translation_key', params);
+	} catch (e) {
+		console.error(e);
+	}
+};

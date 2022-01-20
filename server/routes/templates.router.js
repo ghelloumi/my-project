@@ -1,6 +1,6 @@
 import express from 'express';
 import clientTemplate from '../../apps/client/template';
-import translationsTemplate from '../../apps/translations/template';
+import translationsTemplate from '../../apps/translations/translation.template';
 
 const router = express.Router();
 

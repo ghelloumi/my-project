@@ -3,7 +3,7 @@ import TranslationModel from './translation.model';
 
 const app = express();
 
-app.post('/translations/add_translation', async (request, response) => {
+app.post('/translations/add_locale', async (request, response) => {
 	const translation = new TranslationModel(request.body);
 
 	try {
@@ -24,23 +24,17 @@ app.get('/translations/get_translations', async (request, response) => {
 });
 
 app.post('/translations/add_translation_key', async (request, response) => {
-	const {
-		translationLocale,
-		translationSection,
-		translationKey,
-		translationValue,
-		translationDescription
-	} = request.body;
+	const { locale, section, key, value, description } = request.body;
 
-	const errorMessage = `Key ${translationKey} already exists in ${translationSection} translations for ${translationLocale}`;
-	const errorMessage2 = `Translation section ${translationSection} don't exist`;
+	const errorMessage = `Key ${key} already exists in ${section} translations for ${locale}`;
+	const errorMessage2 = `Translation section ${section} don't exist`;
 	try {
 		const translation = await TranslationModel.findOne({
-			locale: translationLocale,
+			locale,
 			translations: {
 				$elemMatch: {
-					sectionName: translationSection,
-					'translationKeys.key': translationKey
+					sectionName: section,
+					'translationKeys.key': key
 				}
 			}
 		});
@@ -52,12 +46,13 @@ app.post('/translations/add_translation_key', async (request, response) => {
 		} else {
 			// the update
 			const newTranslationKey = {
-				key: translationKey,
-				value: translationValue,
-				description: translationDescription
+				key,
+				value,
+				description
 			};
+
 			TranslationModel.updateOne(
-				{ locale: translationLocale, 'translations.sectionName': translationSection },
+				{ locale, 'translations.sectionName': section },
 				{
 					$push: { 'translations.$.translationKeys': newTranslationKey }
 				},
@@ -101,20 +96,19 @@ app.delete('/translations/remove_translation_key', async (request, response) => 
 });
 
 app.patch('/translations/update_translation_key', async (request, response) => {
-	const { translationLocale, translationSection, translationKey, newFieldValue, fieldToUpdate } =
-		request.body;
+	const { locale, section, key, value, fieldToUpdate } = request.body;
 
 	try {
 		await TranslationModel.findOneAndUpdate(
 			{
-				locale: translationLocale,
-				'translations.sectionName': translationSection
+				locale,
+				'translations.sectionName': section
 			},
 			{
-				$set: { [`translations.$.translationKeys.$[arr].${fieldToUpdate}`]: newFieldValue }
+				$set: { [`translations.$.translationKeys.$[arr].${fieldToUpdate}`]: value }
 			},
 			{
-				arrayFilters: [{ 'arr.key': translationKey }]
+				arrayFilters: [{ 'arr.key': key }]
 			}
 		);
 
