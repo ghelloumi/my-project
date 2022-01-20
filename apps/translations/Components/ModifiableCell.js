@@ -69,7 +69,7 @@ const ModifiableCell = ({ name, currentValue, updateField }) => {
 
 	const selectedInputProps = {
 		ref: input,
-		value: currentValue,
+		value: valueRef.current,
 		onChange: (e) => setValue(e.target.value),
 		isSelected: true
 	};
