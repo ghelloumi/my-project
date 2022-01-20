@@ -9,6 +9,7 @@ const Input = styled.input`
 	text-align: center;
 	padding: 4px 0;
 	display: block;
+	cursor: ${({ isSelected }) => (isSelected ? 'default' : 'pointer')};
 `;
 
 const ModifiableCell = ({ name, currentValue, updateField }) => {
