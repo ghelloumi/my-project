@@ -64,63 +64,19 @@ const App = () => {
 	};
 
 	const addNewTranslationKey = (locale, section, values) => {
-		addNewTranslationKeyService(locale, section, values).then(() => {
-			setSelectedTranslations((prevState) => ({
-				...prevState,
-				translations: prevState.translations.map((e) => {
-					if (e.sectionName === section) {
-						return {
-							...e,
-							translationKeys: [...e.translationKeys, values]
-						};
-					}
-					return e;
-				})
-			}));
-		});
+		addNewTranslationKeyService(locale, section, values).then((res) =>
+			setSelectedTranslations(res)
+		);
 	};
 
 	const removeTranslationKey = (locale, section, key) => {
-		removeTranslationKeyService(locale, section, key).then(() => {
-			setSelectedTranslations((prevState) => ({
-				...prevState,
-				translations: prevState.translations.map((e) => {
-					if (e.sectionName === section) {
-						return {
-							...e,
-							translationKeys: e.translationKeys.filter(
-								(translationKey) => translationKey.key !== key
-							)
-						};
-					}
-					return e;
-				})
-			}));
-		});
+		removeTranslationKeyService(locale, section, key).then((res) => setSelectedTranslations(res));
 	};
 
 	const updateTranslationKeyField = (locale, section, key, value, fieldToUpdate) => {
-		updateFieldService(locale, section, key, value, fieldToUpdate).then(() => {
-			setSelectedTranslations((prevState) => ({
-				...prevState,
-				translations: prevState.translations.map((e) => {
-					if (e.sectionName === section) {
-						return {
-							...e,
-							translationKeys: e.translationKeys.map((translationKey) =>
-								translationKey.key === key
-									? {
-											...translationKey,
-											[fieldToUpdate === 'value' ? 'value' : 'description']: value
-									  }
-									: translationKey
-							)
-						};
-					}
-					return e;
-				})
-			}));
-		});
+		updateFieldService(locale, section, key, value, fieldToUpdate).then((res) =>
+			setSelectedTranslations(res)
+		);
 	};
 
 	useEffect(() => {

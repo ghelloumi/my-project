@@ -56,13 +56,20 @@ app.post('/translations/add_translation_key', async (request, response) => {
 				{
 					$push: { 'translations.$.translationKeys': newTranslationKey }
 				},
-				(err, doc) => {
+				async (err, doc) => {
 					if (doc.modifiedCount) {
-						response.status(201).send('created');
+						try {
+							const res = await TranslationModel.findOne({
+								locale,
+								'translations.sectionName': section
+							});
+
+							response.status(201).send(res);
+						} catch (error) {
+							response.status(500).send(error);
+						}
 					} else {
-						response.status(422).send({
-							errorMessage2
-						});
+						response.status(404).send(errorMessage2);
 					}
 				}
 			);
@@ -82,9 +89,18 @@ app.delete('/translations/remove_translation_key', async (request, response) => 
 			{
 				$pull: { 'translations.$.translationKeys': { key: translationKey } }
 			},
-			(err, doc) => {
+			async (err, doc) => {
 				if (doc.modifiedCount) {
-					response.status(200).send('ok');
+					try {
+						const res = await TranslationModel.findOne({
+							locale: translationLocale,
+							'translations.sectionName': translationSection
+						});
+
+						response.status(200).send(res);
+					} catch (error) {
+						response.status(500).send(error);
+					}
 				} else {
 					response.status(404).send(errorMessage);
 				}
@@ -99,7 +115,7 @@ app.patch('/translations/update_translation_key', async (request, response) => {
 	const { locale, section, key, value, fieldToUpdate } = request.body;
 
 	try {
-		await TranslationModel.findOneAndUpdate(
+		const res = await TranslationModel.findOneAndUpdate(
 			{
 				locale,
 				'translations.sectionName': section
@@ -112,7 +128,7 @@ app.patch('/translations/update_translation_key', async (request, response) => {
 			}
 		);
 
-		response.status(200).send('ok');
+		response.status(200).send(res);
 	} catch (error) {
 		response.status(500).send(error);
 	}

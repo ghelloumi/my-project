@@ -48,9 +48,10 @@ export const addNewTranslationKeyService = async (locale, section, newTranslatio
 			})
 		};
 
-		await fetch('/translations/add_translation_key', params);
+		const res = await fetch('/translations/add_translation_key', params);
+		return await res.json();
 	} catch (e) {
-		console.error(e);
+		return e;
 	}
 };
 
@@ -68,9 +69,10 @@ export const removeTranslationKeyService = async (locale, section, key) => {
 			})
 		};
 
-		await fetch('/translations/remove_translation_key', params);
+		const res = await fetch('/translations/remove_translation_key', params);
+		return await res.json();
 	} catch (e) {
-		console.error(e);
+		return e;
 	}
 };
 
@@ -90,8 +92,9 @@ export const updateFieldService = async (locale, section, key, value, fieldToUpd
 			})
 		};
 
-		await fetch('/translations/update_translation_key', params);
+		const res = await fetch('/translations/update_translation_key', params);
+		return res.json();
 	} catch (e) {
-		console.error(e);
+		return e;
 	}
 };
