@@ -71,8 +71,8 @@ const App = () => {
 		);
 	};
 
-	const updateTranslationKeyField = (locale, section, key, value, fieldToUpdate) => {
-		updateFieldService(locale, section, key, value, fieldToUpdate).then((res) => {
+	const updateTranslationKeyField = (translationName, section, key, value, fieldToUpdate) => {
+		updateFieldService(translationName, section, key, value, fieldToUpdate).then((res) => {
 			setSelectedTranslations(res);
 		});
 	};

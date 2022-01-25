@@ -85,7 +85,7 @@ export const removeTranslationKeyService = async (translationName, section, key)
 	}
 };
 
-export const updateFieldService = async (locale, section, key, value, fieldToUpdate) => {
+export const updateFieldService = async (translationName, section, key, value, fieldToUpdate) => {
 	try {
 		const params = {
 			method: 'PATCH',
@@ -93,7 +93,7 @@ export const updateFieldService = async (locale, section, key, value, fieldToUpd
 			mode: 'cors',
 			cache: 'default',
 			body: JSON.stringify({
-				locale,
+				translationName,
 				section,
 				key,
 				value,

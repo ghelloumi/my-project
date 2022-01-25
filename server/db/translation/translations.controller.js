@@ -113,12 +113,12 @@ app.delete('/translations/remove_translation_key', async (request, response) => 
 });
 
 app.patch('/translations/update_translation_key', async (request, response) => {
-	const { locale, section, key, value, fieldToUpdate } = request.body;
+	const { translationName, section, key, value, fieldToUpdate } = request.body;
 
 	try {
 		const res = await TranslationModel.findOneAndUpdate(
 			{
-				locale,
+				translationName,
 				'translations.sectionName': section
 			},
 			{
