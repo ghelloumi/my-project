@@ -21,7 +21,7 @@ const setI18nActionFailure = (error) => ({
 	payload: { error }
 });
 
-export const getTranslationServiceAction = (locale) => async (dispatch, state) => {
+export const getTranslationServiceAction = (translationName) => async (dispatch, state) => {
 	dispatch(setI18nActionLoading());
 
 	try {
@@ -33,7 +33,9 @@ export const getTranslationServiceAction = (locale) => async (dispatch, state) =
 		};
 
 		const response = await fetch(
-			`/translations/get_translations?locale=${locale || state().mainReducer.locale}`,
+			`/translations/get_translations?translationName=${
+				translationName || state().mainReducer.translationName
+			}`,
 			params
 		);
 		const data = await response.json();

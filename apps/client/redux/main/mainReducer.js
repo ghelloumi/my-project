@@ -3,6 +3,7 @@ import { ACTIONS } from './_constants';
 const initialState = {
 	theme: 'dark',
 	locale: process.env.APP_DEFAULT_LOCALE,
+	translationName: process.env.APP_DEFAULT_LOCALE_NAME,
 	i18n: {
 		loading: false,
 		error: null,
@@ -33,7 +34,8 @@ export default (state = initialState, action = {}) => {
 					error: null,
 					loading: false
 				},
-				locale: action.payload.data[0].locale
+				locale: action.payload.data[0].locale,
+				localeName: action.payload.data[0].localeName
 			};
 		case ACTIONS.SET_I18N_FAILURE:
 			return {
