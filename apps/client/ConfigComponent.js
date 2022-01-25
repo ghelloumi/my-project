@@ -4,7 +4,6 @@ import { ThemeProvider } from 'styled-components';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { selectLocale, selectTheme, selectTranslation } from './redux/main/mainSelectors';
-import { LOCALES } from './i18n/locales';
 import theme from './config/theme/theme';
 import GlobalStyle from './config/theme/GlobalStyle';
 import { getTranslationServiceAction } from './redux/main/mainActions';
@@ -40,7 +39,10 @@ const ConfigComponent = ({ children }) => {
 		);
 
 	return (
-		<IntlProvider messages={messages} locale={locale} defaultLocale={LOCALES.EN_US}>
+		<IntlProvider
+			messages={messages}
+			locale={locale}
+			defaultLocale={process.env.APP_DEFAULT_LOCALE}>
 			<ThemeProvider theme={theme(myTheme)}>
 				<GlobalStyle />
 				{children}
