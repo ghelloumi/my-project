@@ -16,7 +16,8 @@ app.post('/translations/add_locale', async (request, response) => {
 
 app.get('/translations/get_translations', async (request, response) => {
 	try {
-		const translations = await TranslationModel.find({});
+		const { locale } = request.query;
+		const translations = await TranslationModel.find(locale ? { locale } : {});
 		response.status(200).send(translations);
 	} catch (error) {
 		response.status(500).send(error);
