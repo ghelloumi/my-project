@@ -15,14 +15,38 @@ const Input = styled.input`
 const ModifiableCell = ({ name, currentValue, updateField }) => {
 	// Hooks
 	const [clicked, setClicked] = useState(false);
-	const [value, _setValue] = useState(currentValue);
-	const valueRef = useRef(value);
-
-	const setValue = (data) => {
-		valueRef.current = data;
-		_setValue(data);
-	};
+	const [value, setValue] = useState(currentValue);
 	const input = useRef();
+
+	const valueRef = useRef(value);
+	const setValueByRef = (data) => {
+		valueRef.current = data;
+		setValue(data);
+	};
+
+	// Functions
+	const handleClick = () => {
+		setClicked(true);
+	};
+
+	const handleChange = (event) => {
+		setValueByRef(event.target.value);
+	};
+
+	const handleEnterClick = (event) => {
+		if (event.keyCode === 13) {
+			event.preventDefault();
+
+			if ((name === 'value' && valueRef.current) || name === 'description') {
+				setClicked(false);
+				updateField(valueRef.current);
+			}
+		}
+	};
+
+	useEffect(() => {
+		setValueByRef(currentValue);
+	}, [currentValue]);
 
 	useEffect(() => {
 		const handleClickOutside = (event) => {
@@ -36,23 +60,10 @@ const ModifiableCell = ({ name, currentValue, updateField }) => {
 			}
 		};
 
-		const handleEnterClick = (event) => {
-			if (event.keyCode === 13) {
-				event.preventDefault();
-
-				if ((name === 'value' && valueRef.current) || name === 'description') {
-					setClicked(false);
-					updateField(valueRef.current);
-				}
-			}
-		};
-
 		document.addEventListener('mousedown', handleClickOutside);
-		document.addEventListener('keyup', handleEnterClick);
 
 		return () => {
 			document.removeEventListener('mousedown', handleClickOutside);
-			document.removeEventListener('keyup', handleEnterClick);
 		};
 	}, []);
 
@@ -64,15 +75,16 @@ const ModifiableCell = ({ name, currentValue, updateField }) => {
 
 	const inputProps = {
 		type: 'submit',
-		onClick: () => setClicked(true),
-		value: currentValue
+		onClick: handleClick,
+		value: valueRef.current
 	};
 
 	const selectedInputProps = {
 		ref: input,
 		value: valueRef.current,
-		onChange: (e) => setValue(e.target.value),
-		isSelected: true
+		isSelected: true,
+		onChange: handleChange,
+		onKeyUp: handleEnterClick
 	};
 
 	return (

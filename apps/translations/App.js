@@ -38,19 +38,17 @@ const App = () => {
 	const [selectedTranslations, setSelectedTranslations] = useState(null);
 
 	// Functions
-	const getTranslations = () => {
+	const getTranslations = (rank) => {
 		getTranslationsService().then((res) => {
 			if (res.length) {
 				setTranslations(res);
-				setSelectedTranslations(res[0]);
+				setSelectedTranslations(res[rank || 0]);
 			}
 		});
 	};
 
 	const onLocaleSelect = (event) => {
-		setSelectedTranslations(
-			translations.find((translation) => translation.locale === event.target.value)
-		);
+		getTranslations(event.target.selectedIndex);
 	};
 
 	const addNewLocale = (newLocale) => {
@@ -74,9 +72,10 @@ const App = () => {
 	};
 
 	const updateTranslationKeyField = (locale, section, key, value, fieldToUpdate) => {
-		updateFieldService(locale, section, key, value, fieldToUpdate).then((res) =>
-			setSelectedTranslations(res)
-		);
+		console.log({ locale, section, key, value, fieldToUpdate });
+		updateFieldService(locale, section, key, value, fieldToUpdate).then((res) => {
+			setSelectedTranslations(res);
+		});
 	};
 
 	useEffect(() => {
