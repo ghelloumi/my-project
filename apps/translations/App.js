@@ -72,7 +72,6 @@ const App = () => {
 	};
 
 	const updateTranslationKeyField = (locale, section, key, value, fieldToUpdate) => {
-		console.log({ locale, section, key, value, fieldToUpdate });
 		updateFieldService(locale, section, key, value, fieldToUpdate).then((res) => {
 			setSelectedTranslations(res);
 		});
