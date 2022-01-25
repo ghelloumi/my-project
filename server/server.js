@@ -16,7 +16,7 @@ import translationsController from './db/translation/translations.controller';
 const app = express();
 
 // morgan logger
-const accessLogStream = createWriteStream(path.join(CURRENT_WORKING_DIR, '../logs/access.log'), {
+const accessLogStream = createWriteStream(path.join(CURRENT_WORKING_DIR, 'logs/access.log'), {
 	flags: 'a'
 });
 app.use(morgan('combined', { stream: accessLogStream }));
