@@ -1,4 +1,4 @@
-import { getThemeSelector } from '../../redux/main/mainSelectors';
+import { selectTheme } from '../../redux/main/mainSelectors';
 
 export const paletteModel = [
 	{
@@ -127,7 +127,7 @@ const sizes = {
 };
 
 export const getColor = (variant = 'background', type = 'default') =>
-	palette[getThemeSelector()][variant][type];
+	palette[selectTheme()][variant][type];
 
 export default (theme) => ({
 	name: theme.toUpperCase(),

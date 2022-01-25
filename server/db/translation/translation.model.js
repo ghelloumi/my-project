@@ -1,6 +1,10 @@
 import mongoose from 'mongoose';
 
 const TranslationSchema = new mongoose.Schema({
+	translationName: {
+		type: String,
+		required: true
+	},
 	locale: {
 		type: String,
 		required: true
