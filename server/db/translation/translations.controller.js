@@ -81,21 +81,21 @@ app.post('/translations/add_translation_key', async (request, response) => {
 });
 
 app.delete('/translations/remove_translation_key', async (request, response) => {
-	const { translationLocale, translationSection, translationKey } = request.body;
-	const errorMessage = `Key ${translationKey} do not exist in ${translationSection} translations for ${translationLocale}`;
+	const { translationName, section, key } = request.body;
+	const errorMessage = `Key ${key} do not exist in ${section} translations for ${translationName}`;
 
 	try {
 		TranslationModel.updateOne(
-			{ locale: translationLocale, 'translations.sectionName': translationSection },
+			{ translationName, 'translations.sectionName': section },
 			{
-				$pull: { 'translations.$.translationKeys': { key: translationKey } }
+				$pull: { 'translations.$.translationKeys': { key } }
 			},
 			async (err, doc) => {
 				if (doc.modifiedCount) {
 					try {
 						const res = await TranslationModel.findOne({
-							locale: translationLocale,
-							'translations.sectionName': translationSection
+							translationName,
+							'translations.sectionName': section
 						});
 
 						response.status(200).send(res);

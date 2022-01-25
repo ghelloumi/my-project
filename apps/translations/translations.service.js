@@ -64,7 +64,7 @@ export const addNewTranslationKeyService = async (
 	}
 };
 
-export const removeTranslationKeyService = async (locale, section, key) => {
+export const removeTranslationKeyService = async (translationName, section, key) => {
 	try {
 		const params = {
 			method: 'DELETE',
@@ -72,9 +72,9 @@ export const removeTranslationKeyService = async (locale, section, key) => {
 			mode: 'cors',
 			cache: 'default',
 			body: JSON.stringify({
-				translationKey: key,
-				translationSection: section,
-				translationLocale: locale
+				key,
+				section,
+				translationName
 			})
 		};
 

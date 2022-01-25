@@ -65,8 +65,10 @@ const App = () => {
 		);
 	};
 
-	const removeTranslationKey = (locale, section, key) => {
-		removeTranslationKeyService(locale, section, key).then((res) => setSelectedTranslations(res));
+	const removeTranslationKey = (translationName, section, key) => {
+		removeTranslationKeyService(translationName, section, key).then((res) =>
+			setSelectedTranslations(res)
+		);
 	};
 
 	const updateTranslationKeyField = (locale, section, key, value, fieldToUpdate) => {
