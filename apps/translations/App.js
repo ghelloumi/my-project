@@ -4,13 +4,13 @@ import _isEmpty from 'lodash/isEmpty';
 import TableBody from './Components/TableBody';
 import newLocaleFixture from './newLocaleFixture.json';
 import {
-	addNewLocaleService,
+	addNewTranslationService,
 	addNewTranslationKeyService,
 	getTranslationsService,
 	removeTranslationKeyService,
 	updateFieldService
 } from './translations.service';
-import AddNewLocale from './Components/AddNewLocale';
+import AddNewTranslation from './Components/AddNewTranslation';
 
 const TranslationsTable = styled.table`
 	border: 1px solid black;
@@ -51,13 +51,15 @@ const App = () => {
 		getTranslations(event.target.selectedIndex);
 	};
 
-	const addNewLocale = (locale) => {
-		if (locale) {
-			addNewLocaleService(newLocaleFixture, locale).then(async (response) => {
-				const newTranslation = await response;
-				setTranslations((prevState) => [...prevState, newTranslation]);
-				setSelectedTranslations(newTranslation);
-			});
+	const addNewTranslation = (newLocaleName, newTranslationName) => {
+		if (newLocaleName && newTranslationName) {
+			addNewTranslationService(newLocaleFixture, newTranslationName, newLocaleName).then(
+				async (response) => {
+					const newTranslation = await response;
+					setTranslations((prevState) => [...prevState, newTranslation]);
+					setSelectedTranslations(newTranslation);
+				}
+			);
 		}
 	};
 
@@ -95,7 +97,7 @@ const App = () => {
 						</option>
 					))}
 			</select>
-			<AddNewLocale addNewLocale={addNewLocale} />
+			<AddNewTranslation addNewTranslation={addNewTranslation} />
 			<div>
 				<p>
 					Selected Locale: <span>{translationLocale}</span>

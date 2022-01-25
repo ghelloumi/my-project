@@ -1,4 +1,8 @@
-export const addNewLocaleService = async (newLocaleFixture, newLocaleName) => {
+export const addNewTranslationService = async (
+	newLocaleFixture,
+	newTranslationName,
+	newLocaleName
+) => {
 	try {
 		const params = {
 			method: 'POST',
@@ -7,11 +11,12 @@ export const addNewLocaleService = async (newLocaleFixture, newLocaleName) => {
 			cache: 'default',
 			body: JSON.stringify({
 				...newLocaleFixture,
+				translationName: newTranslationName,
 				locale: newLocaleName
 			})
 		};
 
-		const response = await fetch('/translations/add_locale', params);
+		const response = await fetch('/translations/add_translation', params);
 		return await response.json();
 	} catch (e) {
 		return e;

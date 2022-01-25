@@ -3,7 +3,7 @@ import TranslationModel from './translation.model';
 
 const app = express();
 
-app.post('/translations/add_locale', async (request, response) => {
+app.post('/translations/add_translation', async (request, response) => {
 	const translation = new TranslationModel(request.body);
 
 	try {
