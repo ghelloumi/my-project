@@ -14,7 +14,7 @@ export const addNewLocaleService = async (newLocaleFixture, newLocaleName) => {
 		const response = await fetch('/translations/add_locale', params);
 		return await response.json();
 	} catch (e) {
-		console.error(e);
+		return e;
 	}
 };
 

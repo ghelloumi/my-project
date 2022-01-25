@@ -51,9 +51,9 @@ const App = () => {
 		getTranslations(event.target.selectedIndex);
 	};
 
-	const addNewLocale = (newLocale) => {
-		if (newLocale) {
-			addNewLocaleService(newLocaleFixture, newLocale).then(async (response) => {
+	const addNewLocale = (locale) => {
+		if (locale) {
+			addNewLocaleService(newLocaleFixture, locale).then(async (response) => {
 				const newTranslation = await response;
 				setTranslations((prevState) => [...prevState, newTranslation]);
 				setSelectedTranslations(newTranslation);
