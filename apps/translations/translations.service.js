@@ -39,7 +39,11 @@ export const getTranslationsService = async () => {
 	}
 };
 
-export const addNewTranslationKeyService = async (locale, section, newTranslationKeyValues) => {
+export const addNewTranslationKeyService = async (
+	translationName,
+	section,
+	newTranslationKeyValues
+) => {
 	try {
 		const params = {
 			method: 'POST',
@@ -49,7 +53,7 @@ export const addNewTranslationKeyService = async (locale, section, newTranslatio
 			body: JSON.stringify({
 				...newTranslationKeyValues,
 				section,
-				locale
+				translationName
 			})
 		};
 

@@ -59,8 +59,8 @@ const App = () => {
 		}
 	};
 
-	const addNewTranslationKey = (locale, section, values) => {
-		addNewTranslationKeyService(locale, section, values).then((res) =>
+	const addNewTranslationKey = (translationName, section, values) => {
+		addNewTranslationKeyService(translationName, section, values).then((res) =>
 			setSelectedTranslations(res)
 		);
 	};
@@ -81,13 +81,11 @@ const App = () => {
 		}
 	}, [translations]);
 
-	const { translationName } = selectedTranslations || {};
+	const { translationName: trName } = selectedTranslations || {};
 
 	return (
 		<div>
-			<select
-				onChange={(event) => getTranslations(event.target.selectedIndex)}
-				value={translationName}>
+			<select onChange={(event) => getTranslations(event.target.selectedIndex)} value={trName}>
 				{translations &&
 					translations.map((translation) => (
 						<option key={translation.translationName} value={translation.translationName}>
@@ -98,7 +96,7 @@ const App = () => {
 			<AddNewTranslation addNewTranslation={addNewTranslation} />
 			<div>
 				<p>
-					Selected Locale: <span>{translationName}</span>
+					Selected Locale: <span>{trName}</span>
 				</p>
 				<p>Translations:</p>
 				{!_isEmpty(selectedTranslations) &&
@@ -118,7 +116,7 @@ const App = () => {
 									</tr>
 								</thead>
 								<TableBody
-									translationName={translationName}
+									translationName={trName}
 									section={section}
 									selectedTranslationsSection={selectedTranslations.translations.find(
 										(e) => e.sectionName === section

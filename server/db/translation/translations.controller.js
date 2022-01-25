@@ -25,13 +25,13 @@ app.get('/translations/get_translations', async (request, response) => {
 });
 
 app.post('/translations/add_translation_key', async (request, response) => {
-	const { locale, section, key, value, description } = request.body;
+	const { translationName, section, key, value, description } = request.body;
 
-	const errorMessage = `Key ${key} already exists in ${section} translations for ${locale}`;
+	const errorMessage = `Key ${key} already exists in ${section} translations for ${translationName}`;
 	const errorMessage2 = `Translation section ${section} don't exist`;
 	try {
 		const translation = await TranslationModel.findOne({
-			locale,
+			translationName,
 			translations: {
 				$elemMatch: {
 					sectionName: section,
@@ -53,7 +53,7 @@ app.post('/translations/add_translation_key', async (request, response) => {
 			};
 
 			TranslationModel.updateOne(
-				{ locale, 'translations.sectionName': section },
+				{ translationName, 'translations.sectionName': section },
 				{
 					$push: { 'translations.$.translationKeys': newTranslationKey }
 				},
@@ -61,7 +61,7 @@ app.post('/translations/add_translation_key', async (request, response) => {
 					if (doc.modifiedCount) {
 						try {
 							const res = await TranslationModel.findOne({
-								locale,
+								translationName,
 								'translations.sectionName': section
 							});
 
