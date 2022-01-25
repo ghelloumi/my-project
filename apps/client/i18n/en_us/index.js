@@ -13,4 +13,5 @@ const Translations = {
 	...pages
 };
 
+console.log(Translations);
 export default flatten(Translations);

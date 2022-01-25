@@ -27,7 +27,7 @@ const App = () => {
 			{/* <button onClick={handleGetTranslations}>Get Translations</button> */}
 			<button onClick={handleChangeTheme}>Change Theme</button>
 			<h1>Hello world, my theme is {myTheme}</h1>
-			<h1>my translation example is {t('Common.goodMorning', 'default')}</h1>
+			<h1>my translation example is {t('Common.acommon1', 'default')}</h1>
 			<ColorComponent name="ll" variant="primary" type="default" />
 			<Text weight="thin" color="primary.default">
 				Hello world

@@ -4,7 +4,6 @@ import { ThemeProvider } from 'styled-components';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { selectLocale, selectTheme, selectTranslation } from './redux/main/mainSelectors';
-import { messages } from './i18n/messages';
 import { LOCALES } from './i18n/locales';
 import theme from './config/theme/theme';
 import GlobalStyle from './config/theme/GlobalStyle';
@@ -26,11 +25,22 @@ const ConfigComponent = ({ children }) => {
 		}
 	}, [i18n]);
 
-	console.log(locale);
-	const localeA = LOCALES.EN_US;
+	const messages =
+		i18n &&
+		Object.assign(
+			{},
+			...i18n.map((section) => {
+				const newObj = {};
+				section.translationKeys.forEach((l) => {
+					newObj[`${section.sectionName}.${l.key}`] = l.value;
+				});
+
+				return newObj;
+			})
+		);
 
 	return (
-		<IntlProvider messages={messages[localeA]} locale={localeA} defaultLocale={LOCALES.EN_US}>
+		<IntlProvider messages={messages} locale={locale} defaultLocale={LOCALES.EN_US}>
 			<ThemeProvider theme={theme(myTheme)}>
 				<GlobalStyle />
 				{children}
