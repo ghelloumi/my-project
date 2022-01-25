@@ -47,10 +47,6 @@ const App = () => {
 		});
 	};
 
-	const onLocaleSelect = (event) => {
-		getTranslations(event.target.selectedIndex);
-	};
-
 	const addNewTranslation = (newLocaleName, newTranslationName) => {
 		if (newLocaleName && newTranslationName) {
 			addNewTranslationService(newLocaleFixture, newTranslationName, newLocaleName).then(
@@ -85,22 +81,24 @@ const App = () => {
 		}
 	}, [translations]);
 
-	const { locale: translationLocale } = selectedTranslations || {};
+	const { translationName } = selectedTranslations || {};
 
 	return (
 		<div>
-			<select onChange={onLocaleSelect} value={translationLocale}>
+			<select
+				onChange={(event) => getTranslations(event.target.selectedIndex)}
+				value={translationName}>
 				{translations &&
 					translations.map((translation) => (
-						<option key={translation.locale} value={translation.locale}>
-							{translation.locale}
+						<option key={translation.translationName} value={translation.translationName}>
+							{translation.translationName}
 						</option>
 					))}
 			</select>
 			<AddNewTranslation addNewTranslation={addNewTranslation} />
 			<div>
 				<p>
-					Selected Locale: <span>{translationLocale}</span>
+					Selected Locale: <span>{translationName}</span>
 				</p>
 				<p>Translations:</p>
 				{!_isEmpty(selectedTranslations) &&
@@ -120,7 +118,7 @@ const App = () => {
 									</tr>
 								</thead>
 								<TableBody
-									locale={translationLocale}
+									translationName={translationName}
 									section={section}
 									selectedTranslationsSection={selectedTranslations.translations.find(
 										(e) => e.sectionName === section

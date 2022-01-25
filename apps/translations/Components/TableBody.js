@@ -24,7 +24,7 @@ const RemoveButton = styled.button`
 `;
 
 const TableBody = ({
-	locale,
+	translationName,
 	section,
 	selectedTranslationsSection,
 	addNewTranslationKey,
@@ -36,7 +36,7 @@ const TableBody = ({
 			<tr key={key} className="Translations__section">
 				<td>
 					<KeyContainer>
-						<RemoveButton onClick={() => removeTranslationKey(locale, section, key)}>
+						<RemoveButton onClick={() => removeTranslationKey(translationName, section, key)}>
 							-
 						</RemoveButton>
 						<span>{key}</span>
@@ -46,26 +46,26 @@ const TableBody = ({
 					name="value"
 					currentValue={value}
 					updateField={(newFieldValue) =>
-						updateTranslationKeyField(locale, section, key, newFieldValue, 'value')
+						updateTranslationKeyField(translationName, section, key, newFieldValue, 'value')
 					}
 				/>
 				<ModifiableCell
 					name="description"
 					currentValue={description}
 					updateField={(newFieldValue) =>
-						updateTranslationKeyField(locale, section, key, newFieldValue, 'description')
+						updateTranslationKeyField(translationName, section, key, newFieldValue, 'description')
 					}
 				/>
 			</tr>
 		))}
 		<AddNewTranslationKey
-			addTranslationKey={(values) => addNewTranslationKey(locale, section, values)}
+			addTranslationKey={(values) => addNewTranslationKey(translationName, section, values)}
 		/>
 	</tbody>
 );
 
 TableBody.propTypes = {
-	locale: PropTypes.string.isRequired,
+	translationName: PropTypes.string.isRequired,
 	section: PropTypes.string.isRequired,
 	selectedTranslationsSection: PropTypes.object.isRequired,
 	addNewTranslationKey: PropTypes.func.isRequired,
