@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import _get from 'lodash/get';
-import { square } from '../../../config/theme/mixins';
-import { defaultColor } from '../../../config/theme/theme';
+import { hover, square } from '../../../config/theme/mixins';
+import { defaultColor, getColorsNames } from '../../../config/theme/theme';
 
 import icons from './icons.json';
 
@@ -126,8 +126,7 @@ const IconContainer = styled.a`
 		}
 
 		> svg {
-			${({ theme, disabled }) =>
-				!disabled && `fill: ${_get(theme, 'palette.icon.hover', defaultColor)}`};
+			${({ disabled }) => !disabled && hover()}
 		}
 	}
 `;
@@ -135,11 +134,11 @@ const IconContainer = styled.a`
 const SVG = styled.svg`
 	position: relative;
 	top: -1px;
-	fill: ${({ theme, disabled }) =>
-		_get(theme, `palette.${disabled ? 'disabled.default' : 'icon.default'}`, defaultColor)};
+	fill: ${({ theme, disabled, color }) =>
+		_get(theme, `palette.${disabled ? 'disabled.default' : color}`, defaultColor)};
 `;
 
-const Icon = ({ name, size, disabled, onClick }) => {
+const Icon = ({ name, size, color, disabled, onClick }) => {
 	const iconPath = icons[name] || null;
 
 	const onKeyUpHandler = (event) => {
@@ -163,7 +162,8 @@ const Icon = ({ name, size, disabled, onClick }) => {
 				viewBox="0 0 24 24"
 				aria-hidden="true"
 				role="presentation"
-				disabled={disabled}>
+				disabled={disabled}
+				color={color}>
 				<path d={iconPath} />
 			</SVG>
 		</IconContainer>
@@ -175,14 +175,16 @@ const Icon = ({ name, size, disabled, onClick }) => {
 Icon.defaultProps = {
 	disabled: false,
 	size: 'medium',
-	onClick: undefined
+	onClick: undefined,
+	color: 'icon.default'
 };
 
 Icon.propTypes = {
 	name: PropTypes.oneOf(ICONS_NAMES).isRequired,
 	size: PropTypes.oneOf(ICONS_SIZES),
 	disabled: PropTypes.bool,
-	onClick: PropTypes.func
+	onClick: PropTypes.func,
+	color: PropTypes.oneOf(getColorsNames())
 };
 
 export default Icon;

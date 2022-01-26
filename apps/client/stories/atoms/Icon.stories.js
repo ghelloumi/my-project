@@ -1,6 +1,7 @@
 // Icon.stories.js
 import styled from 'styled-components';
 import Icon, { ICONS_NAMES, ICONS_SIZES } from '../../UI/atoms/Icon/Icon';
+import { getColorsNames } from '../../config/theme/theme';
 
 const IconsContainer = styled.div`
 	display: flex;
@@ -23,13 +24,15 @@ export default {
 	title: 'Atoms/Icon',
 	component: Icon,
 	args: {
-		name: 'account'
+		name: 'account',
+		disabled: false
 	},
 	argTypes: {
 		name: {
 			control: { type: 'select' },
 			options: ICONS_NAMES,
-			description: 'The icon name'
+			description: 'The icon name',
+			color: 'default'
 		},
 		size: {
 			control: { type: 'select' },
@@ -40,6 +43,11 @@ export default {
 		disabled: {
 			control: { type: 'boolean' },
 			description: 'Disable/Enable icon'
+		},
+		color: {
+			control: { type: 'select' },
+			options: getColorsNames(),
+			description: 'The text Color'
 		}
 	}
 };
@@ -54,9 +62,11 @@ export const IconNames = (args) => (
 				<IconContainer
 					key={iconName}
 					onClick={() =>
-						navigator.clipboard.writeText(`<Icon name={${iconName}} size={${args.size}} />`)
+						navigator.clipboard.writeText(
+							`<Icon name={${iconName}} size={${args.size}} color={'${args.color}'} disabled={${args.disabled}}/>`
+						)
 					}>
-					<Icon name={iconName} size={args.size} disabled={args.disabled} />
+					<Icon name={iconName} size={args.size} disabled={args.disabled} color={args.color} />
 					{iconName}
 				</IconContainer>
 			))}

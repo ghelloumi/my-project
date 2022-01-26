@@ -7,6 +7,7 @@ import Text from './UI/atoms/Text';
 import useTranslate from './hooks/useTranslate';
 import Icon from './UI/atoms/Icon/Icon';
 import Tooltip from './UI/atoms/Tooltip';
+import MessageBox from './UI/molecules/MessageBox';
 
 const App = () => {
 	const { t } = useTranslate();
@@ -26,6 +27,7 @@ const App = () => {
 
 	return (
 		<div>
+			<MessageBox />
 			{/* <button onClick={handleGetTranslations}>Get Translations</button> */}
 			<Tooltip content="Helloo" direction="left">
 				<Icon name="close" size="huge" onClick={() => console.log('ok')} />

@@ -6,6 +6,14 @@ export const paletteModel = [
 		types: ['default', 'type1', 'type2', 'type3', 'type4', 'type5']
 	},
 	{
+		name: 'icon',
+		types: ['default']
+	},
+	{
+		name: 'disabled',
+		types: ['default']
+	},
+	{
 		name: 'primary',
 		types: ['default', 'type1']
 	},
@@ -43,8 +51,7 @@ export const palette = {
 			type5: '#27292d'
 		},
 		icon: {
-			default: '#424242',
-			hover: '#212121'
+			default: '#424242'
 		},
 		disabled: {
 			default: 'silver'
@@ -84,8 +91,7 @@ export const palette = {
 			type5: '#FFFFFF'
 		},
 		icon: {
-			default: '#fafafa',
-			hover: '#FFFFFF'
+			default: '#fafafa'
 		},
 		disabled: {
 			default: 'silver'
