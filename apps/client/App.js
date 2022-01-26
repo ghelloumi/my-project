@@ -5,6 +5,7 @@ import { setThemeAction } from './redux/main/mainActions';
 import { selectTheme } from './redux/main/mainSelectors';
 import Text from './UI/atoms/Text';
 import useTranslate from './hooks/useTranslate';
+import Icon from './UI/atoms/Icon/Icon';
 
 const App = () => {
 	const { t } = useTranslate();
@@ -25,6 +26,8 @@ const App = () => {
 	return (
 		<div>
 			{/* <button onClick={handleGetTranslations}>Get Translations</button> */}
+			<Icon name="close" size="huge" disabled onClick={() => console.log('ok')} tooltip="hello" />
+			<Icon name="close" size="huge" onClick={() => console.log('ok')} tooltip="hello" />
 			<button onClick={handleChangeTheme}>Change Theme</button>
 			<h1>Hello world, my theme is {myTheme}</h1>
 			<h1>my translation example is {t('Common.acommon1', 'default')}</h1>

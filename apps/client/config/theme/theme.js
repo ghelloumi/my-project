@@ -31,6 +31,7 @@ export const paletteModel = [
 	}
 ];
 export const defaultColor = paletteModel[0].types[0];
+
 export const palette = {
 	light: {
 		background: {
@@ -40,6 +41,13 @@ export const palette = {
 			type3: '#858796',
 			type4: '#464546',
 			type5: '#27292d'
+		},
+		icon: {
+			default: '#424242',
+			hover: '#212121'
+		},
+		disabled: {
+			default: 'silver'
 		},
 		primary: {
 			default: '#00B2FF',
@@ -74,6 +82,13 @@ export const palette = {
 			type3: '#323337',
 			type4: '#818384',
 			type5: '#FFFFFF'
+		},
+		icon: {
+			default: '#fafafa',
+			hover: '#FFFFFF'
+		},
+		disabled: {
+			default: 'silver'
 		},
 		primary: {
 			default: '#555555',
