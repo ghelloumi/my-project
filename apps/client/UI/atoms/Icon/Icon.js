@@ -6,6 +6,66 @@ import { defaultColor } from '../../../config/theme/theme';
 
 import icons from './icons.json';
 
+export const ICONS_NAMES = [
+	'account',
+	'add',
+	'add2',
+	'alert',
+	'apps',
+	'bars',
+	'browse',
+	'calendar',
+	'cards',
+	'check',
+	'chevron-down',
+	'chevron-up',
+	'close',
+	'collapse',
+	'comment',
+	'comments',
+	'compare',
+	'copy',
+	'clone',
+	'dashboard',
+	'delete',
+	'dots',
+	'dots-v',
+	'down',
+	'download',
+	'drag',
+	'edit',
+	'error',
+	'expand',
+	'export',
+	'favorite',
+	'filter',
+	'help',
+	'hide',
+	'import',
+	'info',
+	'json',
+	'list',
+	'list-bulleted',
+	'lock',
+	'map-marker',
+	'paperclip',
+	'pie',
+	'print',
+	'remove',
+	'save',
+	'search',
+	'settings',
+	'show',
+	'sort',
+	'stats',
+	'treemap',
+	'undo',
+	'up',
+	'upload'
+];
+
+export const ICONS_SIZES = ['tiny', 'small', 'medium', 'large', 'big', 'huge', 'none'];
+
 const getIconSize = (squareDim, padding, svgSquare, svgTop, divTop, divLeft) => `
 	  ${square(`${squareDim}px`)};
 	  ${padding && `padding:${padding}px;`}
@@ -86,7 +146,7 @@ const Tooltip = styled.div`
 	font-style: normal;
 `;
 
-const Icon = ({ className, name, size, tooltip, disabled, onClick }) => {
+const Icon = ({ name, size, tooltip, disabled, onClick }) => {
 	const iconPath = icons[name] || null;
 
 	const onKeyUpHandler = (event) => {
@@ -106,7 +166,6 @@ const Icon = ({ className, name, size, tooltip, disabled, onClick }) => {
 			disabled={disabled}
 			size={size}>
 			<SVG
-				className={className}
 				focusable="false"
 				viewBox="0 0 24 24"
 				aria-hidden="true"
@@ -122,7 +181,6 @@ const Icon = ({ className, name, size, tooltip, disabled, onClick }) => {
 };
 
 Icon.defaultProps = {
-	className: '',
 	disabled: false,
 	size: 'medium',
 	tooltip: '',
@@ -130,70 +188,11 @@ Icon.defaultProps = {
 };
 
 Icon.propTypes = {
-	className: PropTypes.string,
-	name: PropTypes.oneOf([
-		'account',
-		'add',
-		'add2',
-		'alert',
-		'apps',
-		'bars',
-		'browse',
-		'calendar',
-		'cards',
-		'check',
-		'chevron-down',
-		'chevron-up',
-		'close',
-		'collapse',
-		'comment',
-		'comments',
-		'compare',
-		'copy',
-		'clone',
-		'dashboard',
-		'delete',
-		'dots',
-		'dots-v',
-		'down',
-		'download',
-		'drag',
-		'edit',
-		'error',
-		'expand',
-		'export',
-		'favorite',
-		'filter',
-		'help',
-		'hide',
-		'import',
-		'info',
-		'json',
-		'list',
-		'list-bulleted',
-		'lock',
-		'clock-open',
-		'map-marker',
-		'paperclip',
-		'pie',
-		'print',
-		'remove',
-		'save',
-		'search',
-		'settings',
-		'show',
-		'sort',
-		'stats',
-		'treemap',
-		'undo',
-		'up',
-		'upload'
-	]).isRequired,
-	size: PropTypes.oneOf(['tiny', 'small', 'medium', 'large', 'big', 'huge', 'none']),
+	name: PropTypes.oneOf(ICONS_NAMES).isRequired,
+	size: PropTypes.oneOf(ICONS_SIZES),
 	tooltip: PropTypes.string,
 	disabled: PropTypes.bool,
-	onClick: PropTypes.func,
-	color: PropTypes.string
+	onClick: PropTypes.func
 };
 
 export default Icon;
