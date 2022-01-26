@@ -23,10 +23,7 @@ export default {
 	title: 'Atoms/Icon',
 	component: Icon,
 	args: {
-		name: 'account',
-		tooltip: 'tooltip example',
-		size: 'medium',
-		disabled: false
+		name: 'account'
 	},
 	argTypes: {
 		name: {
@@ -43,12 +40,6 @@ export default {
 		disabled: {
 			control: { type: 'boolean' },
 			description: 'Disable/Enable icon'
-		},
-		tooltip: {
-			control: {
-				type: 'text'
-			},
-			description: 'Icon tooltip'
 		}
 	}
 };
@@ -65,7 +56,7 @@ export const IconNames = (args) => (
 					onClick={() =>
 						navigator.clipboard.writeText(`<Icon name={${iconName}} size={${args.size}} />`)
 					}>
-					<Icon name={iconName} tooltip={args.tooltip} size={args.size} disabled={args.disabled} />
+					<Icon name={iconName} size={args.size} disabled={args.disabled} />
 					{iconName}
 				</IconContainer>
 			))}

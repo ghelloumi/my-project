@@ -131,22 +131,7 @@ const SVG = styled.svg`
 		_get(theme, `palette.${disabled ? 'disabled.default' : 'icon.default'}`, defaultColor)};
 `;
 
-const Tooltip = styled.div`
-	z-index: 300;
-	visibility: hidden;
-	opacity: 0;
-	position: absolute;
-	padding: 4px 7px 3px;
-	top: 34px;
-	left: 0;
-	color: white;
-	background-color: grey;
-	border-radius: 3px;
-	font-size: 12px;
-	font-style: normal;
-`;
-
-const Icon = ({ name, size, tooltip, disabled, onClick }) => {
+const Icon = ({ name, size, disabled, onClick }) => {
 	const iconPath = icons[name] || null;
 
 	const onKeyUpHandler = (event) => {
@@ -173,7 +158,6 @@ const Icon = ({ name, size, tooltip, disabled, onClick }) => {
 				disabled={disabled}>
 				<path d={iconPath} />
 			</SVG>
-			{tooltip && <Tooltip>{tooltip}</Tooltip>}
 		</IconContainer>
 	) : (
 		<div>icon error</div>
@@ -183,14 +167,12 @@ const Icon = ({ name, size, tooltip, disabled, onClick }) => {
 Icon.defaultProps = {
 	disabled: false,
 	size: 'medium',
-	tooltip: '',
 	onClick: undefined
 };
 
 Icon.propTypes = {
 	name: PropTypes.oneOf(ICONS_NAMES).isRequired,
 	size: PropTypes.oneOf(ICONS_SIZES),
-	tooltip: PropTypes.string,
 	disabled: PropTypes.bool,
 	onClick: PropTypes.func
 };
