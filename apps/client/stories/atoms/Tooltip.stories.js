@@ -42,6 +42,7 @@ export const TooltipComponent = (args) => <Tooltip {...args} />;
 export const TooltipDirections = (args) =>
 	TOOLTIP_DIRECTIONS.map((tooltipDirection) => (
 		<Tooltip
+			key={tooltipDirection}
 			direction={tooltipDirection}
 			content={args.content}
 			delay={args.delay}
