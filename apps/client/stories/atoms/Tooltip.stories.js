@@ -39,21 +39,25 @@ export default {
 
 export const TooltipComponent = (args) => <Tooltip {...args} />;
 
-export const TooltipDirections = (args) =>
-	TOOLTIP_DIRECTIONS.map((tooltipDirection) => (
-		<Tooltip
-			key={tooltipDirection}
-			direction={tooltipDirection}
-			content={args.content}
-			delay={args.delay}
-			onClick={() =>
-				navigator.clipboard.writeText(
-					`<Tooltip direction={${tooltipDirection}} content={${args.content}} delay={${args.delay}}/>`
-				)
-			}>
-			<TooltipContent>
-				<Icon name="account" />
-				{tooltipDirection}
-			</TooltipContent>
-		</Tooltip>
-	));
+export const TooltipDirections = (args) => (
+	<div>
+		<p>Click to copy icon name</p>
+		{TOOLTIP_DIRECTIONS.map((tooltipDirection) => (
+			<Tooltip
+				key={tooltipDirection}
+				direction={tooltipDirection}
+				content={args.content}
+				delay={args.delay}>
+				<TooltipContent
+					onClick={() =>
+						navigator.clipboard.writeText(
+							`<Tooltip direction={"${tooltipDirection}"} content={"${args.content}"} delay={${args.delay}}/>`
+						)
+					}>
+					<Icon name="account" />
+					{tooltipDirection}
+				</TooltipContent>
+			</Tooltip>
+		))}
+	</div>
+);
