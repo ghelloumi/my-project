@@ -80,20 +80,28 @@ const getIconSize = (squareDim, padding, svgSquare, svgTop, divTop, divLeft) => 
     }
 `;
 
-const handleIconSize = (size) => {
+const handleIconSize = (theme, size) => {
+	const n4 = _get(theme, 'sizes.xs');
+	const n2 = n4 / 2;
+	const n8 = _get(theme, 'sizes.s');
+	const n10 = n8 + n4 / 2;
+	const n12 = n8 + n4;
+	const n28 = n12 + n8;
+	const n64 = _get(theme, 'sizes.xl');
+
 	switch (size) {
 		case 'tiny':
-			return getIconSize(28, 8, 12, -4, 30, 0);
+			return getIconSize(n28, n8, n12, -n4, n28 + n4 / 2, 0);
 		case 'small':
-			return getIconSize(38, 0, 18, 0, 40, 0);
+			return getIconSize(3 * n10 + n8, 0, n10 + n8, 0, 10 * n10, 0);
 		case 'medium':
-			return getIconSize(46, 0, 26, 0, 46, 0);
+			return getIconSize(n12 * 3 + n10, 0, 3 * n12 - n10, 0, 3 * n12 + n10, 0);
 		case 'large':
-			return getIconSize(62, 0, 42, 0, 60, 0);
+			return getIconSize(n64 - n2, 0, 4 * n10 + n2, 0, 6 * n10, 0);
 		case 'big':
-			return getIconSize(100, 0, 80, 0, 94, 0);
+			return getIconSize(10 * n10, 0, 8 * n10, 0, 9 * n10 + n4, 0);
 		case 'huge':
-			return getIconSize(140, 0, 120, 0, 138, 10);
+			return getIconSize(14 * n10, 0, 12 * n10, 0, 13 * n10 + n8, n10);
 		default:
 			return '';
 	}
@@ -102,12 +110,12 @@ const handleIconSize = (size) => {
 const IconContainer = styled.a`
 	position: relative;
 	display: inline-block;
-	padding: 10px;
+	padding: ${({ theme }) => _get(theme, 'sizes.s') + _get(theme, 'sizes.xs') / 2}px;
 	border-radius: 50%;
 	box-sizing: border-box;
 	cursor: ${({ disabled }) => (disabled ? 'default' : 'pointer')};
 
-	${({ size }) => size && handleIconSize(size)}
+	${({ theme, size }) => size && handleIconSize(theme, size)}
 	&:hover {
 		transition: background-color 0.2s linear 0.1s;
 

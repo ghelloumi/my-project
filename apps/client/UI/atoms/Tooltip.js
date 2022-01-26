@@ -1,28 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 import PropTypes from 'prop-types';
+import _get from 'lodash/get';
 import { isElementInViewport } from '../../utils/elements';
 import { removeItemByValueFromArray } from '../../utils/arrays';
+import { defaultColor } from '../../config/theme/theme';
 
 const TooltipWrapper = styled.div`
 	display: inline-block;
 	position: relative;
 `;
 
-const textColor = 'white';
-const bg = 'black';
-const margin = '1px';
-const arrowSize = '6px';
-
 const TooltipElem = styled.div`
+	--textColor: ${({ theme }) => _get(theme, `palette.background.default`, defaultColor)};
+	--bg: ${({ theme }) => _get(theme, `palette.background.type4`, defaultColor)};
+	--margin: ${({ theme }) => `${_get(theme, `sizes.s`) / 2}px`};
+	--arrowSize: ${({ theme }) => `${(_get(theme, `sizes.xs`) / 2) * 3}px`};
+
 	position: absolute;
-	border-radius: 4px;
+	border-radius: ${({ theme }) => `${_get(theme, `sizes.s`) / 2}px`};
 	left: 50%;
 	transform: translateX(-50%);
-	padding: 6px;
-	color: ${textColor};
-	background: ${bg};
-	font-size: 14px;
+	padding: var(--arrowSize);
+	color: var(--textColor);
+	background: var(--bg);
+	font-size: 0.8rem;
 	font-family: sans-serif;
 	line-height: 1;
 	z-index: 100;
@@ -31,58 +33,58 @@ const TooltipElem = styled.div`
 	&::before {
 		content: '  ';
 		left: 50%;
-		border: ${arrowSize} solid transparent;
+		border: var(--arrowSize) solid transparent;
 		height: 0;
 		width: 0;
 		position: absolute;
 		pointer-events: none;
-		margin-left: calc(${arrowSize} * -1);
+		margin-left: calc(var(--arrowSize) * -1);
 	}
 
 	${({ direction }) => {
 		switch (direction) {
 			case 'right':
 				return `
-					  left: calc(100% + ${margin});
+					  left: calc(100% + var(--margin));
 					  top: 50%;
   					transform: translateX(0) translateY(-50%);
 						&::before {
-							left: calc(${arrowSize} * -1);
+							left: calc(var(--arrowSize) * -1);
 							top: 50%;
 							transform: translateX(0) translateY(-50%);
-							border-right-color: ${bg};
+							border-right-color: var(--bg);
 
 						}
 				`;
 			case 'left':
 				return `
-					  right: calc(100% + ${margin});
+					  right: calc(100% + var(--margin));
 					  top: 50%;
   					transform: translateX(0) translateY(-50%);
   					left: auto;
 						&::before {
 							left: auto;
-							right: calc(${arrowSize} * -2);
+							right: calc(var(--arrowSize) * -2);
 							top: 50%;
 							transform: translateX(0) translateY(-50%);
-							border-left-color: ${bg};
+							border-left-color: var(--bg);
 						}
 				`;
 			case 'bottom':
 				return `
-					bottom: calc(${margin} * -1);
+					bottom: calc(var(--margin) * -1);
 					&::before {
 						bottom: 100%;
-						border-bottom-color: ${bg};
+						border-bottom-color: var(--bg);
 					}
 				`;
 
 			default:
 				return `
-					top: calc(${margin} * -1);
+					top: calc(var(--margin) * -1);
 					&::before {
 						top: 100%;
-						border-top-color: ${bg};
+						border-top-color: var(--bg);
 					}
 				`;
 		}
@@ -100,12 +102,14 @@ const Tooltip = ({ children, content, direction, delay }) => {
 	const tooltipElement = useRef();
 
 	useEffect(() => {
-		if (tooltipElement.current && !isElementInViewport(tooltipElement.current)) {
-			if (remainDirections.length) {
-				const item = remainDirections[0];
-				setTooltipDirection(item);
-				setRemainDirections((prevState) => removeItemByValueFromArray(prevState, item));
-			}
+		if (
+			tooltipElement.current &&
+			!isElementInViewport(tooltipElement.current) &&
+			remainDirections.length
+		) {
+			const item = remainDirections[0];
+			setTooltipDirection(item);
+			setRemainDirections((prevState) => removeItemByValueFromArray(prevState, item));
 		}
 	}, [active, direction]);
 
