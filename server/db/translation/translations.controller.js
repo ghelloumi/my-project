@@ -118,7 +118,7 @@ app.patch('/translations/update_translation_key', async (request, response) => {
 	const { translationName, section, key, value, fieldToUpdate } = request.body;
 
 	try {
-		const res = await TranslationModel.findOneAndUpdate(
+		await TranslationModel.findOneAndUpdate(
 			{
 				translationName,
 				'translations.sectionName': section
@@ -131,7 +131,16 @@ app.patch('/translations/update_translation_key', async (request, response) => {
 			}
 		);
 
-		response.status(200).send(res);
+		try {
+			const resA = await TranslationModel.findOne({
+				translationName,
+				'translations.sectionName': section
+			});
+
+			response.status(201).send(resA);
+		} catch (error) {
+			response.status(500).send(error);
+		}
 	} catch (error) {
 		response.status(500).send(error);
 	}
