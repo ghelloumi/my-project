@@ -27,7 +27,7 @@ const App = () => {
 	const handleShowMessage = () => {
 		dispatch(
 			showMessageBoxAction({
-				delay: 200000,
+				delay: 2000,
 				type: 'error',
 				message: 'message3',
 				position: 'top',

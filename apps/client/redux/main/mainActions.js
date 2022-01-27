@@ -59,7 +59,7 @@ export const showMessageBoxAction = (data) => ({
 	// }
 });
 
-export const removeMessageBoxAction = (id) => ({
+export const removeMessageBoxAction = (id, position) => ({
 	type: ACTIONS.REMOVE_MESSAGE_BOX,
-	payload: { id }
+	payload: { id, position }
 });

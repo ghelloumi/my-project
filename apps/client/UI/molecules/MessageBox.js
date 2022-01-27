@@ -21,7 +21,7 @@ const MessageBoxContainer = styled.div`
 	z-index: 1000;
 	${({ theme, position, translate, destruct, index }) => {
 		const distance = `${_get(theme, 'sizes.s')}px`;
-		const translateY = `calc(${index} * (100% + 8px))`;
+		const translateY = `calc(${position === 'bottom' ? '-' : ''}${index} * (100% + 8px))`;
 		let translateX = `calc(100% + ${distance})`;
 		let opacity = 0;
 		if (translate) {
@@ -71,7 +71,7 @@ const Progress = styled.div`
 
 const MESSAGE_BOX_TYPES = ['success', 'warning', 'error'];
 
-const MESSAGE_POSITIONS = ['top', 'bottom'];
+export const MESSAGE_POSITIONS = ['top', 'bottom'];
 
 const MessageBox = ({ id, type, message, delay, position, index, withProgress }) => {
 	const [translate, setTranslate] = useState(false);
@@ -97,7 +97,7 @@ const MessageBox = ({ id, type, message, delay, position, index, withProgress })
 	// Functions
 	const removeMessageHandler = () => {
 		setDestruct(true);
-		setTimeout(() => dispatch(removeMessageBoxAction(id)), 500);
+		setTimeout(() => dispatch(removeMessageBoxAction(id, position)), 500);
 	};
 
 	const handleClose = () => {

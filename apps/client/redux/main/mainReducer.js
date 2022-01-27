@@ -10,7 +10,10 @@ const initialState = {
 		error: null,
 		data: {}
 	},
-	messages: []
+	messages: {
+		top: [],
+		bottom: []
+	}
 };
 
 export default (state = initialState, action = {}) => {
@@ -51,18 +54,21 @@ export default (state = initialState, action = {}) => {
 		case ACTIONS.SHOW_MESSAGE_BOX:
 			return {
 				...state,
-				messages: [
-					...state.messages,
-					{
-						id: getNewId('message'),
-						...action.payload.data
-					}
-				]
+				messages: Object.assign(state.messages, {
+					[action.payload.data.position]: [
+						...state.messages[action.payload.data.position],
+						{ id: getNewId('message'), ...action.payload.data }
+					]
+				})
 			};
 		case ACTIONS.REMOVE_MESSAGE_BOX:
 			return {
 				...state,
-				messages: state.messages.filter((message) => message.id !== action.payload.id)
+				messages: Object.assign(state.messages, {
+					[action.payload.position]: state.messages[action.payload.position].filter(
+						(message) => message.id !== action.payload.id
+					)
+				})
 			};
 		default:
 			return state;
