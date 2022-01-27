@@ -27,7 +27,10 @@ const App = () => {
 
 	return (
 		<div>
-			<MessageBox />
+			<MessageBox type="success" message="Success Message" position="top" />
+			<MessageBox type="success" message="Success Message" position="bottom" />
+			<br />
+
 			{/* <button onClick={handleGetTranslations}>Get Translations</button> */}
 			<Tooltip content="Helloo" direction="left">
 				<Icon name="close" size="huge" onClick={() => console.log('ok')} />
@@ -36,6 +39,14 @@ const App = () => {
 			<h1>Hello world, my theme is {myTheme}</h1>
 			<h1>my translation example is {t('Common.acommon1', 'default')}</h1>
 			<ColorComponent name="ll" variant="primary" type="default" />
+			<ColorComponent name="ll" variant="primary" type="default" />
+			<ColorComponent name="ll" variant="primary" type="default" />
+			<ColorComponent name="ll" variant="primary" type="default" />
+			<ColorComponent name="ll" variant="primary" type="default" />
+			<ColorComponent name="ll" variant="primary" type="default" />
+			<ColorComponent name="ll" variant="primary" type="default" />
+			<ColorComponent name="ll" variant="primary" type="default" />
+
 			<Text weight="thin" color="primary.default">
 				Hello world
 			</Text>

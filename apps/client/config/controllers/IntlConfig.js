@@ -1,18 +1,12 @@
-import PropTypes from 'prop-types';
-import { IntlProvider } from 'react-intl';
-import { ThemeProvider } from 'styled-components';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { selectLocale, selectTheme, selectTranslation } from './redux/main/mainSelectors';
-import theme from './config/theme/theme';
-import GlobalStyle from './config/theme/GlobalStyle';
-import { getTranslationServiceAction } from './redux/main/mainActions';
+import { IntlProvider } from 'react-intl';
+import PropTypes from 'prop-types';
+import { selectLocale, selectTranslation } from '../../redux/main/mainSelectors';
+import { getTranslationServiceAction } from '../../redux/main/mainActions';
 
-const ConfigComponent = ({ children }) => {
+const IntlConfig = ({ children }) => {
 	const dispatch = useDispatch();
-
-	// Theme
-	const myTheme = selectTheme();
 
 	// i18n
 	const { i18n, i18nError, i18nLoading } = selectTranslation();
@@ -43,16 +37,13 @@ const ConfigComponent = ({ children }) => {
 			messages={messages}
 			locale={locale}
 			defaultLocale={process.env.APP_DEFAULT_LOCALE}>
-			<ThemeProvider theme={theme(myTheme)}>
-				<GlobalStyle />
-				{children}
-			</ThemeProvider>
+			{children}
 		</IntlProvider>
 	);
 };
 
-ConfigComponent.propTypes = {
+IntlConfig.propTypes = {
 	children: PropTypes.node.isRequired
 };
 
-export default ConfigComponent;
+export default IntlConfig;

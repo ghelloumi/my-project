@@ -108,6 +108,7 @@ const handleIconSize = (theme, size) => {
 };
 
 const IconContainer = styled.a`
+	z-index: 999;
 	position: relative;
 	display: inline-block;
 	padding: ${({ theme }) => _get(theme, 'sizes.s') + _get(theme, 'sizes.xs') / 2}px;

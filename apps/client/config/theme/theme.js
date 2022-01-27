@@ -2,6 +2,14 @@ import { selectTheme } from '../../redux/main/mainSelectors';
 
 export const paletteModel = [
 	{
+		name: 'black',
+		types: ['default', 'inverse']
+	},
+	{
+		name: 'white',
+		types: ['default', 'inverse']
+	},
+	{
 		name: 'background',
 		types: ['default', 'type1', 'type2', 'type3', 'type4', 'type5']
 	},
@@ -38,10 +46,23 @@ export const paletteModel = [
 		types: ['default', 'type1']
 	}
 ];
+
 export const defaultColor = paletteModel[0].types[0];
+
+const blackAndWhite = {
+	white: {
+		default: 'white',
+		inverse: 'black'
+	},
+	black: {
+		default: 'black',
+		inverse: 'white'
+	}
+};
 
 export const palette = {
 	light: {
+		...blackAndWhite,
 		background: {
 			default: '#FFFFFF',
 			type1: '#FFFFFF',
@@ -82,6 +103,7 @@ export const palette = {
 		}
 	},
 	dark: {
+		...blackAndWhite,
 		background: {
 			default: '#161819',
 			type1: '#1A1D1E',
@@ -122,6 +144,7 @@ export const palette = {
 		}
 	}
 };
+
 export const getColorsNames = () => {
 	const colors = [];
 
@@ -139,6 +162,7 @@ export const typography = {
 	medium: '500',
 	bold: '700'
 };
+
 const sizes = {
 	xs: 4,
 	s: 8,
@@ -149,6 +173,8 @@ const sizes = {
 
 export const getColor = (variant = 'background', type = 'default') =>
 	palette[selectTheme()][variant][type];
+
+export const inverseTheme = (theme) => (theme === 'dark' ? 'light' : 'dark');
 
 export default (theme) => ({
 	name: theme.toUpperCase(),
