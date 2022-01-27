@@ -7,7 +7,6 @@ import Text from './UI/atoms/Text';
 import useTranslate from './hooks/useTranslate';
 import Icon from './UI/atoms/Icon/Icon';
 import Tooltip from './UI/atoms/Tooltip';
-import MessageBox from './UI/molecules/MessageBox';
 
 const App = () => {
 	const { t } = useTranslate();
@@ -27,8 +26,6 @@ const App = () => {
 
 	return (
 		<div>
-			<MessageBox type="success" message="Success Message" position="top" />
-			<MessageBox type="success" message="Success Message" position="bottom" />
 			<br />
 
 			{/* <button onClick={handleGetTranslations}>Get Translations</button> */}

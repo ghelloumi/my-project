@@ -58,13 +58,15 @@ const IconContainer = styled.div`
 
 const CloseButton = styled.div``;
 
-const MESSAGE_BOX_TYPES = ['success', 'tip', 'error'];
+const MESSAGE_BOX_TYPES = ['success', 'warning', 'error'];
 
 const MESSAGE_POSITIONS = ['top', 'bottom'];
 
 const MessageBox = ({ type, message, delay, position }) => {
 	const [translate, setTranslate] = useState(false);
 	const [destruct, setDestruct] = useState(false);
+
+	let timeout;
 	let iconName;
 	let color;
 	if (type === 'success') {
@@ -80,10 +82,13 @@ const MessageBox = ({ type, message, delay, position }) => {
 
 	useEffect(() => {
 		setTimeout(() => setTranslate(true), 1);
+
+		timeout = setTimeout(() => setDestruct(true), delay);
 	}, []);
 
 	const handleClose = () => {
 		setDestruct(true);
+		clearTimeout(timeout);
 	};
 
 	return (
@@ -107,7 +112,7 @@ const MessageBox = ({ type, message, delay, position }) => {
 
 MessageBox.defaultProps = {
 	delay: 2000,
-	position: 'bottomRight'
+	position: 'bottom'
 };
 
 MessageBox.propTypes = {
