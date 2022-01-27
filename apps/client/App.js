@@ -1,7 +1,7 @@
 import { hot } from 'react-hot-loader/root';
 import { useDispatch } from 'react-redux';
 import ColorComponent from './UI/atoms/ColorComponent';
-import { setThemeAction } from './redux/main/mainActions';
+import { setThemeAction, showMessageBoxAction } from './redux/main/mainActions';
 import { selectTheme } from './redux/main/mainSelectors';
 import Text from './UI/atoms/Text';
 import useTranslate from './hooks/useTranslate';
@@ -24,10 +24,22 @@ const App = () => {
 		);
 	};
 
+	const handleShowMessage = () => {
+		dispatch(
+			showMessageBoxAction({
+				delay: 200000,
+				type: 'error',
+				message: 'message3',
+				position: 'top',
+				withProgress: true
+			})
+		);
+	};
+
 	return (
 		<div>
 			<br />
-
+			<button onClick={handleShowMessage}> Show Message</button>
 			{/* <button onClick={handleGetTranslations}>Get Translations</button> */}
 			<Tooltip content="Helloo" direction="left">
 				<Icon name="close" size="huge" onClick={() => console.log('ok')} />

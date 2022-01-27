@@ -20,3 +20,9 @@ export const selectLocale = () => {
 
 	return locale;
 };
+
+export const selectMessages = () => {
+	const { messages } = useSelector((data) => data && data.mainReducer);
+
+	return messages;
+};

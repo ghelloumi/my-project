@@ -6,7 +6,7 @@ export const setThemeAction = (theme) => ({
 	payload: { theme }
 });
 
-// I18n
+// Load I18n
 const setI18nActionLoading = () => ({
 	type: ACTIONS.SET_I18N_LOADING
 });
@@ -44,3 +44,22 @@ export const getTranslationServiceAction = (translationName) => async (dispatch,
 		dispatch(setI18nActionFailure(error));
 	}
 };
+
+// Message box
+export const showMessageBoxAction = (data) => ({
+	type: ACTIONS.SHOW_MESSAGE_BOX,
+	payload: { data }
+	// Data Example:
+	// {
+	// 	delay: 200000,
+	// 	type: 'error',
+	// 	message: 'message3',
+	// 	position: 'top',
+	// 	withProgress: true
+	// }
+});
+
+export const removeMessageBoxAction = (id) => ({
+	type: ACTIONS.REMOVE_MESSAGE_BOX,
+	payload: { id }
+});

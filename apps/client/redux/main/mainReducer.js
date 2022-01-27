@@ -1,4 +1,5 @@
 import { ACTIONS } from './_constants';
+import { getNewId } from '../../utils/strings';
 
 const initialState = {
 	theme: 'dark',
@@ -8,7 +9,8 @@ const initialState = {
 		loading: false,
 		error: null,
 		data: {}
-	}
+	},
+	messages: []
 };
 
 export default (state = initialState, action = {}) => {
@@ -45,6 +47,22 @@ export default (state = initialState, action = {}) => {
 					loading: false,
 					error: action.payload.error
 				}
+			};
+		case ACTIONS.SHOW_MESSAGE_BOX:
+			return {
+				...state,
+				messages: [
+					...state.messages,
+					{
+						id: getNewId('message'),
+						...action.payload.data
+					}
+				]
+			};
+		case ACTIONS.REMOVE_MESSAGE_BOX:
+			return {
+				...state,
+				messages: state.messages.filter((message) => message.id !== action.payload.id)
 			};
 		default:
 			return state;
