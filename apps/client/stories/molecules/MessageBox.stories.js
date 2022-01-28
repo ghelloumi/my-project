@@ -26,12 +26,14 @@ export default {
 		id: '0',
 		type: 'success',
 		message: 'Message box example',
-		delay: 2000,
+		delay: 0,
 		position: 'top',
 		index: 0,
 		withProgress: false
 	},
 	argTypes: {
+		index: { control: false },
+		id: { control: false },
 		position: {
 			control: { type: 'select' },
 			options: MESSAGE_POSITIONS,

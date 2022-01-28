@@ -1,3 +1,7 @@
+const webpack = require("webpack");
+const custom = require('../webpack.config.client.js');
+require('dotenv').config();
+
 module.exports = {
   "stories": [
     "../apps/client/**/*.stories.mdx",
@@ -10,22 +14,9 @@ module.exports = {
   ],
   "framework": "@storybook/react",
 	"webpackFinal": async config => {
-		config.module.rules.push({
-			test: /(src|styleguide).+\.scss$/,
-			loaders: [
-				'style-loader',
-				'css-modules-typescript-loader',
-				{
-					loader: 'css-loader',
-					options: {
-						importLoaders: 1,
-						modules: true,
-					},
-				},
-				'sass-loader',
-			],
-		});
-
-		return config;
+		return {
+			...config,
+			module: { ...config.module, rules: custom.module.rules }
+		};
 	},
 }
