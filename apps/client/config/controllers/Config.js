@@ -1,3 +1,4 @@
+import { BrowserRouter } from 'react-router-dom';
 import IntlConfig from './IntlConfig';
 import ThemeConfig from './ThemeConfig';
 import StoreConfig from './StoreConfig';
@@ -9,7 +10,9 @@ const Config = () => (
 		<IntlConfig>
 			<ThemeConfig>
 				<MessageBoxConfig>
-					<RouterConfig />
+					<BrowserRouter>
+						<RouterConfig />
+					</BrowserRouter>
 				</MessageBoxConfig>
 			</ThemeConfig>
 		</IntlConfig>

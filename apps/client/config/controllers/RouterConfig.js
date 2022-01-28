@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 // import routes from '../../UI/Pages';
 import Test from '../../UI/Pages/Test';
 
@@ -19,13 +19,12 @@ const RouterConfig = () => (
 	// }
 
 	// const Router = () => <BrowserRouter />;
-	<BrowserRouter>
-		<Routes>
-			<Route path="/" element={<Test />} />
-			<Route path="/home" element={<div>Home</div>} />
-			<Route path="/about" element={<div>About</div>} />
-		</Routes>
-	</BrowserRouter>
+
+	<Routes>
+		<Route path="/" element={<Test />} />
+		<Route path="/home" element={<div>Home</div>} />
+		<Route path="/about" element={<div>About</div>} />
+	</Routes>
 );
 RouterConfig.propTypes = {};
 
