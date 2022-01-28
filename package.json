@@ -2,7 +2,7 @@
   "name": "my-project",
   "version": "1.0.0",
   "description": "my project",
-  "main": "index.js",
+  "main": "./apps/client/index.js",
   "scripts": {
     "dev": "nodemon",
     "build": "webpack --config webpack.config.client.production.js && webpack --mode=production --config webpack.config.server.js",
