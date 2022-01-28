@@ -5,8 +5,17 @@ import { showMessageBoxAction } from '../../redux/main/mainActions';
 import configureStore from '../../redux/configureStore';
 import MessageBoxConfig from '../../config/controllers/MessageBoxConfig';
 
-const Btn = styled.button``;
-const BtnContainer = styled.div``;
+const BtnContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	width: 150px;
+`;
+
+const Btn = styled.button`
+	margin: 10px 0;
+	height: 50px;
+	cursor: pointer;
+`;
 
 const store = configureStore();
 
