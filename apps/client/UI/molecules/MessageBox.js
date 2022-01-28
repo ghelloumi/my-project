@@ -69,7 +69,7 @@ const Progress = styled.div`
 	transition-delay: 0.5s;
 `;
 
-const MESSAGE_BOX_TYPES = ['success', 'warning', 'error'];
+export const MESSAGE_BOX_TYPES = ['success', 'warning', 'error'];
 
 export const MESSAGE_POSITIONS = ['top', 'bottom'];
 
@@ -113,7 +113,9 @@ const MessageBox = ({ id, type, message, delay, position, index, withProgress })
 				setProgressing(true);
 			}
 		}, 1);
-		timeout = setTimeout(() => removeMessageHandler(), delay);
+		if (delay) {
+			timeout = setTimeout(() => removeMessageHandler(), delay);
+		}
 	}, [delay]);
 
 	return (
@@ -138,7 +140,7 @@ const MessageBox = ({ id, type, message, delay, position, index, withProgress })
 };
 
 MessageBox.defaultProps = {
-	delay: 2000,
+	delay: 0,
 	position: 'bottom',
 	withProgress: false
 };

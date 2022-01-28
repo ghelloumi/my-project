@@ -24,13 +24,13 @@ const App = () => {
 		);
 	};
 
-	const handleShowMessage = () => {
+	const handleShowMessage = (position) => {
 		dispatch(
 			showMessageBoxAction({
-				delay: 2000,
+				delay: 6000,
 				type: 'error',
 				message: 'message3',
-				position: 'top',
+				position,
 				withProgress: true
 			})
 		);
@@ -39,7 +39,8 @@ const App = () => {
 	return (
 		<div>
 			<br />
-			<button onClick={handleShowMessage}> Show Message</button>
+			<button onClick={() => handleShowMessage('top')}> Add Message Top</button>
+			<button onClick={() => handleShowMessage('bottom')}> Add Message Bottom</button>
 			{/* <button onClick={handleGetTranslations}>Get Translations</button> */}
 			<Tooltip content="Helloo" direction="left">
 				<Icon name="close" size="huge" onClick={() => console.log('ok')} />
