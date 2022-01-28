@@ -1,14 +1,14 @@
 import { hot } from 'react-hot-loader/root';
 import { useDispatch } from 'react-redux';
-import ColorComponent from './UI/atoms/ColorComponent';
-import { setThemeAction, showMessageBoxAction } from './redux/main/mainActions';
-import { selectTheme } from './redux/main/mainSelectors';
-import Text from './UI/atoms/Text';
-import useTranslate from './hooks/useTranslate';
-import Icon from './UI/atoms/Icon/Icon';
-import Tooltip from './UI/atoms/Tooltip';
+import ColorComponent from '../atoms/ColorComponent';
+import { setThemeAction, showMessageBoxAction } from '../../redux/main/mainActions';
+import { selectTheme } from '../../redux/main/mainSelectors';
+import Text from '../atoms/Text';
+import useTranslate from '../../hooks/useTranslate';
+import Icon from '../atoms/Icon/Icon';
+import Tooltip from '../atoms/Tooltip';
 
-const App = () => {
+const Test = () => {
 	const { t } = useTranslate();
 	const dispatch = useDispatch();
 
@@ -64,4 +64,4 @@ const App = () => {
 	);
 };
 
-export default hot(App);
+export default hot(Test);

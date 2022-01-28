@@ -1,21 +1,19 @@
-import PropTypes from 'prop-types';
 import IntlConfig from './IntlConfig';
 import ThemeConfig from './ThemeConfig';
 import StoreConfig from './StoreConfig';
 import MessageBoxConfig from './MessageBoxConfig';
+import RouterConfig from './RouterConfig';
 
-const Config = ({ children }) => (
+const Config = () => (
 	<StoreConfig>
 		<IntlConfig>
 			<ThemeConfig>
-				<MessageBoxConfig>{children}</MessageBoxConfig>
+				<MessageBoxConfig>
+					<RouterConfig />
+				</MessageBoxConfig>
 			</ThemeConfig>
 		</IntlConfig>
 	</StoreConfig>
 );
-
-Config.propTypes = {
-	children: PropTypes.node.isRequired
-};
 
 export default Config;
