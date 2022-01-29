@@ -3,7 +3,9 @@ import TranslationModel from './translation.model';
 
 const app = express();
 
-app.post('/translations/add_translation', async (request, response) => {
+const apiTranslationsBase = process.env.APP_ROUTES_TRANSLATIONS_APP;
+
+app.post(`${apiTranslationsBase}add_translation`, async (request, response) => {
 	const translation = new TranslationModel(request.body);
 
 	try {
@@ -14,7 +16,7 @@ app.post('/translations/add_translation', async (request, response) => {
 	}
 });
 
-app.get('/translations/get_translations', async (request, response) => {
+app.get(`${apiTranslationsBase}get_translations`, async (request, response) => {
 	try {
 		const { translationName } = request.query;
 		const translations = await TranslationModel.find(
@@ -26,7 +28,7 @@ app.get('/translations/get_translations', async (request, response) => {
 	}
 });
 
-app.post('/translations/add_translation_key', async (request, response) => {
+app.post(`${apiTranslationsBase}add_translation_key`, async (request, response) => {
 	const { translationName, section, key, value, description } = request.body;
 
 	const errorMessage = `Key ${key} already exists in ${section} translations for ${translationName}`;
@@ -82,7 +84,7 @@ app.post('/translations/add_translation_key', async (request, response) => {
 	}
 });
 
-app.delete('/translations/remove_translation_key', async (request, response) => {
+app.delete(`${apiTranslationsBase}remove_translation_key`, async (request, response) => {
 	const { translationName, section, key } = request.body;
 	const errorMessage = `Key ${key} do not exist in ${section} translations for ${translationName}`;
 
@@ -114,7 +116,7 @@ app.delete('/translations/remove_translation_key', async (request, response) => 
 	}
 });
 
-app.patch('/translations/update_translation_key', async (request, response) => {
+app.patch(`${apiTranslationsBase}update_translation_key`, async (request, response) => {
 	const { translationName, section, key, value, fieldToUpdate } = request.body;
 
 	try {

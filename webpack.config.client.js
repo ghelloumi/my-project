@@ -8,8 +8,10 @@ const env = Object.keys(process.env)
 	.filter((key) => key.startsWith('APP_'))
 	.reduce((a, v) => ({ ...a, [v]: JSON.stringify(process.env[v]) }), {});
 
+const projectName = process.env.APP_NAME || 'my-app';
+
 const config = {
-	name: 'my-project',
+	name: projectName,
 	mode: 'development',
 	devtool: 'eval-source-map',
 	entry: {
@@ -42,7 +44,10 @@ const config = {
 	},
 	plugins: [
 		new webpack.HotModuleReplacementPlugin(),
-		new webpack.DefinePlugin({ process: { env } })
+		new webpack.DefinePlugin({ process: { env } }),
+		new webpack.DefinePlugin({
+			__isBrowser__: 'true'
+		})
 	],
 	resolve: {
 		alias: {

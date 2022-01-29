@@ -1,3 +1,5 @@
+const apiTranslationsBase = process.env.APP_ROUTES_TRANSLATIONS_APP;
+
 export const addNewTranslationService = async (
 	newLocaleFixture,
 	newTranslationName,
@@ -16,7 +18,7 @@ export const addNewTranslationService = async (
 			})
 		};
 
-		const response = await fetch('/translations/add_translation', params);
+		const response = await fetch(`${apiTranslationsBase}add_translation`, params);
 		return await response.json();
 	} catch (e) {
 		return e;
@@ -32,7 +34,7 @@ export const getTranslationsService = async () => {
 			cache: 'default'
 		};
 
-		const response = await fetch('/translations/get_translations', params);
+		const response = await fetch(`${apiTranslationsBase}get_translations`, params);
 		return await response.json();
 	} catch (e) {
 		return e;
@@ -57,7 +59,7 @@ export const addNewTranslationKeyService = async (
 			})
 		};
 
-		const res = await fetch('/translations/add_translation_key', params);
+		const res = await fetch(`${apiTranslationsBase}add_translation_key`, params);
 		return await res.json();
 	} catch (e) {
 		return e;
@@ -78,7 +80,7 @@ export const removeTranslationKeyService = async (translationName, section, key)
 			})
 		};
 
-		const res = await fetch('/translations/remove_translation_key', params);
+		const res = await fetch(`${apiTranslationsBase}remove_translation_key`, params);
 		return await res.json();
 	} catch (e) {
 		return e;
@@ -101,7 +103,7 @@ export const updateFieldService = async (translationName, section, key, value, f
 			})
 		};
 
-		const res = await fetch('/translations/update_translation_key', params);
+		const res = await fetch(`${apiTranslationsBase}update_translation_key`, params);
 		return res.json();
 	} catch (e) {
 		return e;

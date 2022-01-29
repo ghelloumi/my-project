@@ -5,7 +5,6 @@ import { createWriteStream } from 'fs';
 import path from 'path';
 import cors from 'cors';
 import mongoose from 'mongoose';
-
 import dbConfig from './db/db.config';
 import devBundle from './devBundle';
 import indexRouters from './routes/base.router';
@@ -22,11 +21,7 @@ const accessLogStream = createWriteStream(path.join(CURRENT_WORKING_DIR, 'logs/a
 app.use(morgan('combined', { stream: accessLogStream }));
 
 // cors config
-const corsOptions = {
-	origin: 'http://localhost:8081'
-};
-
-app.use(cors(corsOptions));
+app.use(cors());
 
 // config express
 // parse requests of content-type - application/json
@@ -36,10 +31,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 devBundle.compile(app);
-
-// Routes
-app.use('/', indexRouters);
-app.use('/', templateRouters);
 
 // Database
 // connect to db
@@ -55,6 +46,11 @@ db.once('open', () => {
 });
 
 app.use(translationsController);
+
+// Routes
+app.use(express.static('dist'));
+app.use('/', indexRouters);
+app.use('/', templateRouters);
 
 const port = process.env.APP_PORT || 3000;
 app.listen(port, () => {

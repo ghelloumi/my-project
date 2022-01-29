@@ -1,4 +1,10 @@
-import { render } from 'react-dom';
+import ReactDOM from 'react-dom';
 import Config from './config/controllers/Config';
+import RouterConfig from './config/controllers/RouterConfig';
 
-render(<Config />, document.getElementById('root'));
+ReactDOM.hydrate(
+	<Config>
+		<RouterConfig />
+	</Config>,
+	document.getElementById('root')
+);

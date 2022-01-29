@@ -1,22 +1,24 @@
-import { BrowserRouter } from 'react-router-dom';
-import IntlConfig from './IntlConfig';
+import PropTypes from 'prop-types';
 import ThemeConfig from './ThemeConfig';
 import StoreConfig from './StoreConfig';
 import MessageBoxConfig from './MessageBoxConfig';
-import RouterConfig from './RouterConfig';
+import IntlConfig from './IntlConfig';
+import MountedProviderConfig from './MountedProviderConfig';
 
-const Config = () => (
-	<StoreConfig>
-		<IntlConfig>
-			<ThemeConfig>
-				<MessageBoxConfig>
-					<BrowserRouter>
-						<RouterConfig />
-					</BrowserRouter>
-				</MessageBoxConfig>
-			</ThemeConfig>
-		</IntlConfig>
-	</StoreConfig>
+const Config = ({ children }) => (
+	<MountedProviderConfig>
+		<StoreConfig>
+			<IntlConfig>
+				<ThemeConfig>
+					<MessageBoxConfig>{children}</MessageBoxConfig>
+				</ThemeConfig>
+			</IntlConfig>
+		</StoreConfig>
+	</MountedProviderConfig>
 );
+
+Config.propTypes = {
+	children: PropTypes.node.isRequired
+};
 
 export default Config;

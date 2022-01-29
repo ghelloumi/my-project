@@ -1,30 +1,18 @@
-import { Route, Routes } from 'react-router-dom';
-// import routes from '../../UI/Pages';
-import Test from '../../UI/Pages/Test';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import routes from '../../routes';
+import NotFound from '../../UI/Pages/NotFound';
 
 const RouterConfig = () => (
-	// const routeMap = {};
-	//
-	// // console.log(routes);
-	// routes.forEach((route) => {
-	// 	routeMap[route] = lazy(() => import(`../../UI/Pages/${route}`));
-	// });
+	<BrowserRouter>
+		<Routes>
+			{routes.map((route) => {
+				const { path, component: C } = route;
 
-	// function withSuspense(WrappedComponent) {
-	// 	return (props) => (
-	// 		<Suspense fallback={<div>Loading...</div>}>
-	// 			<WrappedComponent {...props} />
-	// 		</Suspense>
-	// 	);
-	// }
-
-	// const Router = () => <BrowserRouter />;
-
-	<Routes>
-		<Route path="/" element={<Test />} />
-		<Route path="/home" element={<div>Home</div>} />
-		<Route path="/about" element={<div>About</div>} />
-	</Routes>
+				return <Route key={path} path={path} element={<C />} />;
+			})}
+			<Route path="*" element={<NotFound />} />
+		</Routes>
+	</BrowserRouter>
 );
 RouterConfig.propTypes = {};
 

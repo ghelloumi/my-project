@@ -1,3 +1,3 @@
-const Home = () => <div>Home</div>;
+const Home = () => <div>Home Home</div>;
 
 export default Home;

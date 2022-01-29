@@ -4,9 +4,9 @@ import ColorComponent from '../atoms/ColorComponent';
 import { setThemeAction, showMessageBoxAction } from '../../redux/main/mainActions';
 import { selectTheme } from '../../redux/main/mainSelectors';
 import Text from '../atoms/Text';
-import useTranslate from '../../hooks/useTranslate';
 import Icon from '../atoms/Icon/Icon';
 import Tooltip from '../atoms/Tooltip';
+import useTranslate from '../../hooks/useTranslate';
 
 const Test = () => {
 	const { t } = useTranslate();
@@ -47,14 +47,7 @@ const Test = () => {
 			</Tooltip>
 			<button onClick={handleChangeTheme}>Change Theme</button>
 			<h1>Hello world, my theme is {myTheme}</h1>
-			<h1>my translation example is {t('Common.acommon1', 'default')}</h1>
-			<ColorComponent name="ll" variant="primary" type="default" />
-			<ColorComponent name="ll" variant="primary" type="default" />
-			<ColorComponent name="ll" variant="primary" type="default" />
-			<ColorComponent name="ll" variant="primary" type="default" />
-			<ColorComponent name="ll" variant="primary" type="default" />
-			<ColorComponent name="ll" variant="primary" type="default" />
-			<ColorComponent name="ll" variant="primary" type="default" />
+			<p>my translation example is {t('Common.acommon1', 'default')}</p>
 			<ColorComponent name="ll" variant="primary" type="default" />
 
 			<Text weight="thin" color="primary.default">
