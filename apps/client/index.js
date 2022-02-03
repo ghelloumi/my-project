@@ -8,3 +8,7 @@ ReactDOM.hydrate(
 	</Config>,
 	document.getElementById('root')
 );
+
+if (module && module.hot && module.hot.accept) {
+	module.hot.accept();
+}
