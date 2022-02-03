@@ -69,6 +69,10 @@ const Progress = styled.div`
 	transition-delay: 0.5s;
 `;
 
+const Close = styled.a`
+	cursor: pointer;
+`;
+
 export const MESSAGE_BOX_TYPES = ['success', 'warning', 'error'];
 
 export const MESSAGE_POSITIONS = ['top', 'bottom'];
@@ -105,6 +109,12 @@ const MessageBox = ({ id, type, message, delay, position, index, withProgress })
 		clearTimeout(timeout);
 	};
 
+	const onKeyUpHandler = (event) => {
+		if (event.keyCode === 13) {
+			onClick(event);
+		}
+	};
+
 	// Effects
 	useEffect(() => {
 		setTimeout(() => {
@@ -132,7 +142,9 @@ const MessageBox = ({ id, type, message, delay, position, index, withProgress })
 				<Text color={color}>{message}</Text>
 			</Message>
 			<div>
-				<Icon name="close" size="small" onClick={handleClose} />
+				<Close role="button" onKeyUp={onKeyUpHandler} onClick={handleClose} tabIndex={0}>
+					<Icon name="close" size="small" />
+				</Close>
 			</div>
 			{withProgress && <Progress color={color} progressing={progressing} delay={delay} />}
 		</MessageBoxContainer>

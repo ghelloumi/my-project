@@ -107,14 +107,13 @@ const handleIconSize = (theme, size) => {
 	}
 };
 
-const IconContainer = styled.a`
+const IconContainer = styled.div`
 	z-index: 999;
 	position: relative;
 	display: inline-block;
 	padding: ${({ theme }) => _get(theme, 'sizes.s') + _get(theme, 'sizes.xs') / 2}px;
 	border-radius: 50%;
 	box-sizing: border-box;
-	cursor: ${({ disabled }) => (disabled ? 'default' : 'pointer')};
 
 	${({ theme, size }) => size && handleIconSize(theme, size)}
 	&:hover {
@@ -139,25 +138,11 @@ const SVG = styled.svg`
 		_get(theme, `palette.${disabled ? 'disabled.default' : color}`, defaultColor)};
 `;
 
-const Icon = ({ name, size, color, disabled, onClick }) => {
+const Icon = ({ name, size, color, disabled }) => {
 	const iconPath = icons[name] || null;
 
-	const onKeyUpHandler = (event) => {
-		if (event.keyCode === 13) {
-			onClick(event);
-		}
-	};
-
-	const tabIndex = !disabled && onClick ? 0 : 1;
-
 	return iconPath ? (
-		<IconContainer
-			role="button"
-			tabIndex={tabIndex}
-			onKeyUp={onKeyUpHandler}
-			onClick={onClick || null}
-			disabled={disabled}
-			size={size}>
+		<IconContainer disabled={disabled} size={size}>
 			<SVG
 				focusable="false"
 				viewBox="0 0 24 24"
@@ -176,15 +161,15 @@ const Icon = ({ name, size, color, disabled, onClick }) => {
 Icon.defaultProps = {
 	disabled: false,
 	size: 'medium',
-	onClick: undefined,
 	color: 'icon.default'
 };
+
+export const IconType = PropTypes.oneOf(ICONS_NAMES);
 
 Icon.propTypes = {
 	name: PropTypes.oneOf(ICONS_NAMES).isRequired,
 	size: PropTypes.oneOf(ICONS_SIZES),
 	disabled: PropTypes.bool,
-	onClick: PropTypes.func,
 	color: PropTypes.oneOf(getColorsNames())
 };
 
