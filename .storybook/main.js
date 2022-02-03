@@ -1,6 +1,5 @@
 const webpack = require("webpack");
 const custom = require('../webpack.config.client.js');
-require('dotenv').config();
 
 module.exports = {
   "stories": [
