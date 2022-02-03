@@ -5,6 +5,13 @@ const GlobalStyle = createGlobalStyle`
 		font-family: 'Roboto', serif;
 		margin: 0;
 		padding: 0;
+		height: 100vh;
+		width: 100vw;
+
+		#root {
+			height: 100%;
+			width: 100%;
+		}
 	}
 `;
 
