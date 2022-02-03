@@ -12,7 +12,7 @@ const MountedProviderConfig = ({ children }) => {
 		return null;
 	}
 
-	return <div>{children}</div>;
+	return children;
 };
 
 MountedProviderConfig.propTypes = {
