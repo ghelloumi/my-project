@@ -1,9 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import routes from '../../routes';
 import NotFound from '../../UI/Pages/NotFound';
-import MenuBar from '../../UI/Layout/MenuBar';
 import RoutesContainer from '../../UI/Layout/RoutesContainer';
 import GlobalContainer from '../../UI/Layout/GlobalContainer';
+import MenuBar from '../../UI/Layout/MenuBar';
 
 const RouterConfig = () => (
 	<GlobalContainer>

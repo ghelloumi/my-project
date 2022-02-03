@@ -1,6 +1,5 @@
 import styled from 'styled-components';
 import _get from 'lodash/get';
-import ThemeSwitcher from '../molecules/ThemeSwitcher';
 
 const MenuBarContainer = styled.div`
 	height: 100%;
@@ -8,13 +7,9 @@ const MenuBarContainer = styled.div`
 	background: ${({ theme }) => _get(theme, 'palette.background.type2')};
 `;
 
-const MenuBar = ({}) => {
+const MenuBar = () => {
 	const a = '';
-	return (
-		<MenuBarContainer>
-			<ThemeSwitcher />
-		</MenuBarContainer>
-	);
+	return <MenuBarContainer />;
 };
 
 MenuBar.propTypes = {};
