@@ -27,16 +27,16 @@ const Test = () => {
 
 	return (
 		<div>
-			<ToggleSwitch label1="btn1 " label2="btn2" icon1="account" icon2="add" />
-			<br />
-			<ToggleSwitch label2="btn2" icon1="account" icon2="add" />
-			<br />
-			<ToggleSwitch label1="btn1" label2="btn2" icon2="add" />
-			<br />
-			<ToggleSwitch label1="btn1" label2="btn2" />
-			<br />
-			<ToggleSwitch icon1="account" icon2="add" />
+			<ToggleSwitch
+				label1="btn1 "
+				label2="btn2"
+				icon1="account"
+				icon2="add"
+				size="large"
+				handleChange={(value) => console.log(value)}
+			/>
 
+			<br />
 			<Tooltip content="Helloo" direction="left">
 				<Icon name="close" size="huge" onClick={() => console.log('ok')} />
 			</Tooltip>

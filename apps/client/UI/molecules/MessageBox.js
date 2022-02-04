@@ -111,7 +111,7 @@ const MessageBox = ({ id, type, message, delay, position, index, withProgress })
 
 	const onKeyUpHandler = (event) => {
 		if (event.keyCode === 13) {
-			onClick(event);
+			handleClose();
 		}
 	};
 

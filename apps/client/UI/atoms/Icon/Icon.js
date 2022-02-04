@@ -91,7 +91,7 @@ const handleIconSize = (theme, size) => {
 
 	switch (size) {
 		case 'tiny':
-			return getIconSize(n28, n8, n12, -n4, n28 + n4 / 2, 0);
+			return getIconSize(n28, n4, n12, -n2, n28 + n4 / 2, 0);
 		case 'small':
 			return getIconSize(3 * n10 + n8, 0, n10 + n8, 0, 10 * n10, 0);
 		case 'medium':

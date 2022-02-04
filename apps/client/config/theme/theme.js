@@ -47,7 +47,7 @@ export const paletteModel = [
 	}
 ];
 
-export const defaultColor = paletteModel[0].types[0];
+export const defaultColor = 'background.type3';
 
 const blackAndWhite = {
 	white: {
