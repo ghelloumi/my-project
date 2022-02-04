@@ -103,12 +103,8 @@ const ToggleSwitch = ({
 	const label2Ref = useRef();
 
 	useEffect(() => {
-		onChange(
-			switched
-				? { label: label2, element: label1Ref?.current }
-				: { label: label1, element: label2Ref?.current }
-		);
-	}, [switched]);
+		setSwitched(isSwitched);
+	}, [isSwitched]);
 
 	const beforeWidth = label1Ref?.current?.getBoundingClientRect().width;
 
@@ -116,6 +112,14 @@ const ToggleSwitch = ({
 		if (event.keyCode === 13) {
 			setSwitched(pos);
 		}
+	};
+
+	const handleClick = (pos) => {
+		onChange({
+			label: pos ? label2 : label1,
+			element: pos ? label2Ref?.current : label1Ref?.current
+		});
+		setSwitched(pos);
 	};
 
 	return (
@@ -128,7 +132,9 @@ const ToggleSwitch = ({
 			size={size}>
 			<div
 				role="button"
-				onClick={() => setSwitched(false)}
+				onClick={() => {
+					handleClick(false);
+				}}
 				onKeyUp={(event) => onKeyUpHandler(event, false)}
 				tabIndex={0}
 				ref={label1Ref}>
@@ -137,7 +143,9 @@ const ToggleSwitch = ({
 			</div>
 			<div
 				role="button"
-				onClick={() => setSwitched(true)}
+				onClick={() => {
+					handleClick(true);
+				}}
 				onKeyUp={(event) => onKeyUpHandler(event, true)}
 				tabIndex={0}
 				ref={label2Ref}>
