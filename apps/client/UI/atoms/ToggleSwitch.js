@@ -98,6 +98,13 @@ const ToggleSwitch = ({
 	const [switched, setSwitched] = useState(false);
 	const label1Ref = useRef();
 	const label2Ref = useRef();
+	useEffect(() => {
+		handleChange(
+			switched
+				? { label: label2, element: label1Ref?.current }
+				: { label: label1, element: label2Ref?.current }
+		);
+	}, [switched]);
 
 	const beforeWidth = label1Ref?.current?.getBoundingClientRect().width;
 
@@ -106,14 +113,6 @@ const ToggleSwitch = ({
 			setSwitched(pos);
 		}
 	};
-
-	useEffect(() => {
-		handleChange(
-			switched
-				? { label: label2, element: label1Ref?.current }
-				: { label: label1, element: label2Ref?.current }
-		);
-	}, [switched]);
 
 	return (
 		<Container
