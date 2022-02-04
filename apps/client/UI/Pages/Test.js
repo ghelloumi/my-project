@@ -34,6 +34,7 @@ const Test = () => {
 				icon2="add"
 				size="large"
 				handleChange={(value) => console.log(value)}
+				isSwitched
 			/>
 
 			<br />

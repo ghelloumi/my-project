@@ -93,9 +93,10 @@ const ToggleSwitch = ({
 	color1,
 	color2,
 	borderRadius,
-	handleChange
+	handleChange,
+	isSwitched
 }) => {
-	const [switched, setSwitched] = useState(false);
+	const [switched, setSwitched] = useState(isSwitched);
 	const label1Ref = useRef();
 	const label2Ref = useRef();
 	useEffect(() => {
@@ -149,7 +150,8 @@ ToggleSwitch.defaultProps = {
 	color1: 'primary.type1',
 	color2: 'primary.type1',
 	borderRadius: 4,
-	handleChange: undefined
+	handleChange: undefined,
+	isSwitched: false
 };
 
 ToggleSwitch.propTypes = {
@@ -161,7 +163,8 @@ ToggleSwitch.propTypes = {
 	color1: PropTypes.oneOf(getColorsNames()),
 	color2: PropTypes.oneOf(getColorsNames()),
 	borderRadius: PropTypes.number,
-	handleChange: PropTypes.func
+	handleChange: PropTypes.func,
+	isSwitched: PropTypes.bool
 };
 
 export default ToggleSwitch;
