@@ -75,11 +75,13 @@ const Container = styled.div`
 		&:first-of-type {
 			border-right: 0;
 			border-radius: ${({ borderRadius }) => `${borderRadius}px 0 0 ${borderRadius}px`};
+			pointer-events: ${({ switched }) => (switched ? 'unset' : 'none')};
 		}
 
 		&:last-of-type {
 			border-left: 0;
 			border-radius: ${({ borderRadius }) => `0 ${borderRadius}px ${borderRadius}px 0`};
+			pointer-events: ${({ switched }) => (switched ? 'none' : 'unset')};
 		}
 	}
 `;
@@ -93,14 +95,15 @@ const ToggleSwitch = ({
 	color1,
 	color2,
 	borderRadius,
-	handleChange,
+	onChange,
 	isSwitched
 }) => {
 	const [switched, setSwitched] = useState(isSwitched);
 	const label1Ref = useRef();
 	const label2Ref = useRef();
+
 	useEffect(() => {
-		handleChange(
+		onChange(
 			switched
 				? { label: label2, element: label1Ref?.current }
 				: { label: label1, element: label2Ref?.current }
@@ -150,7 +153,7 @@ ToggleSwitch.defaultProps = {
 	color1: 'primary.type1',
 	color2: 'primary.type1',
 	borderRadius: 4,
-	handleChange: undefined,
+	onChange: undefined,
 	isSwitched: false
 };
 
@@ -163,7 +166,7 @@ ToggleSwitch.propTypes = {
 	color1: PropTypes.oneOf(getColorsNames()),
 	color2: PropTypes.oneOf(getColorsNames()),
 	borderRadius: PropTypes.number,
-	handleChange: PropTypes.func,
+	onChange: PropTypes.func,
 	isSwitched: PropTypes.bool
 };
 

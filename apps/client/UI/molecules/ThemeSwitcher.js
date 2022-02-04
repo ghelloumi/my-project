@@ -1,31 +1,30 @@
 import styled from 'styled-components';
 import { useDispatch } from 'react-redux';
-import { selectTheme } from '../../redux/main/mainSelectors';
 import { setThemeAction } from '../../redux/main/mainActions';
+import { selectTheme } from '../../redux/main/mainSelectors';
+import ToggleSwitch from '../atoms/ToggleSwitch';
 
 const Container = styled.div``;
 
 const ThemeSwitcher = () => {
 	const dispatch = useDispatch();
-
 	const myTheme = selectTheme();
 
-	const handleChangeTheme = () => {
-		dispatch(
-			setThemeAction(
-				myTheme === process.env.APP_THEME_LIGHT
-					? process.env.APP_THEME_DARK
-					: process.env.APP_THEME_LIGHT
-			)
-		);
+	console.log(myTheme);
+
+	const handleThemeChange = (value) => {
+		dispatch(setThemeAction(value.label));
 	};
 
 	return (
 		<Container>
-			{' '}
-			<button style={{ position: 'absolute' }} onClick={handleChangeTheme}>
-				Change Theme
-			</button>
+			<p>Change Theme</p>
+			<ToggleSwitch
+				label1={process.env.APP_THEME_DARK}
+				label2={process.env.APP_THEME_LIGHT}
+				onChange={handleThemeChange}
+				isSwitched={myTheme === process.env.APP_THEME_LIGHT}
+			/>
 		</Container>
 	);
 };

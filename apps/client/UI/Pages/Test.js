@@ -1,13 +1,14 @@
 import { hot } from 'react-hot-loader/root';
 import { useDispatch } from 'react-redux';
 import ColorComponent from '../atoms/ColorComponent';
-import { showMessageBoxAction } from '../../redux/main/mainActions';
+import { setThemeAction, showMessageBoxAction } from '../../redux/main/mainActions';
 import Text from '../atoms/Text';
 import Icon from '../atoms/Icon/Icon';
 import Tooltip from '../atoms/Tooltip';
 import useTranslate from '../../hooks/useTranslate';
 import ToggleSwitch from '../atoms/ToggleSwitch';
 import ThemeSwitcher from '../molecules/ThemeSwitcher';
+import { selectTheme } from '../../redux/main/mainSelectors';
 
 const Test = () => {
 	const { t } = useTranslate();
@@ -25,15 +26,28 @@ const Test = () => {
 		);
 	};
 
+	const myTheme = selectTheme();
+
+	const handleChangeTheme = () => {
+		dispatch(
+			setThemeAction(
+				myTheme === process.env.APP_THEME_LIGHT
+					? process.env.APP_THEME_DARK
+					: process.env.APP_THEME_LIGHT
+			)
+		);
+	};
 	return (
 		<div>
+			<button onClick={handleChangeTheme}>Change Theme</button>
+
 			<ToggleSwitch
 				label1="btn1 "
 				label2="btn2"
 				icon1="account"
 				icon2="add"
 				size="large"
-				handleChange={(value) => console.log(value)}
+				onChange={(value) => console.log(value)}
 				isSwitched
 			/>
 
