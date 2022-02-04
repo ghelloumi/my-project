@@ -8,7 +8,7 @@ import Tooltip from '../atoms/Tooltip';
 import useTranslate from '../../hooks/useTranslate';
 import ToggleSwitch from '../atoms/ToggleSwitch';
 import ThemeSwitcher from '../molecules/ThemeSwitcher';
-import { selectTheme } from '../../redux/main/mainSelectors';
+import { selectLocale, selectTheme } from '../../redux/main/mainSelectors';
 
 const Test = () => {
 	const { t } = useTranslate();
@@ -27,6 +27,7 @@ const Test = () => {
 	};
 
 	const myTheme = selectTheme();
+	const locale = selectLocale();
 
 	const handleChangeTheme = () => {
 		dispatch(
@@ -40,7 +41,7 @@ const Test = () => {
 	return (
 		<div>
 			<button onClick={handleChangeTheme}>Change Theme</button>
-
+			Selected Locale : {locale}
 			<ToggleSwitch
 				label1="btn1 "
 				label2="btn2"
@@ -50,22 +51,17 @@ const Test = () => {
 				onChange={(value) => console.log(value)}
 				isSwitched
 			/>
-
 			<br />
 			<Tooltip content="Helloo" direction="left">
 				<Icon name="close" size="huge" onClick={() => console.log('ok')} />
 			</Tooltip>
-
 			<ThemeSwitcher />
-
 			<br />
 			<button onClick={() => handleShowMessage('top')}> Add Message Top</button>
 			<button onClick={() => handleShowMessage('bottom')}> Add Message Bottom</button>
 			{/* <button onClick={handleGetTranslations}>Get Translations</button> */}
-
 			<p>my translation example is {t('Common.acommon1', 'default')}</p>
 			<ColorComponent name="ll" variant="primary" type="default" />
-
 			<Text weight="thin" color="primary.default">
 				Hello world
 			</Text>
