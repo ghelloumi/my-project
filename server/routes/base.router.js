@@ -1,16 +1,11 @@
-import express from 'express';
-import path from 'path';
-import { CURRENT_WORKING_DIR } from '../constants';
-
+const express = require("express");
 const baseRouter = express.Router();
 
 baseRouter.get(
-	process.env.APP_DIST || '/dist',
-	express.static(path.join(CURRENT_WORKING_DIR, 'dist'))
+  process.env.APP_ROUTES_SERVER_HEALTH || "/api/health",
+  (req, res) => {
+    res.status(200).end("Hello server");
+  }
 );
 
-baseRouter.get(process.env.APP_ROUTES_SERVER_HEALTH || '/api/health', (req, res) => {
-	res.status(200).end('Hello server');
-});
-
-export default baseRouter;
+module.exports.baseRoutes = baseRouter;

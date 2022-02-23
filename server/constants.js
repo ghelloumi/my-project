@@ -1,1 +1,3 @@
-export const CURRENT_WORKING_DIR = process.cwd();
+const CURRENT_WORKING_DIR = process.cwd();
+
+module.exports.currentWorkingDir = CURRENT_WORKING_DIR;
